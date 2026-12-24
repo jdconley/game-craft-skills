@@ -1,0 +1,57 @@
+# Game Craft Skills
+
+Game design knowledge written for coding agents. Fifteen skills that help an agent build games that are fun, easy to get into and good to play again, not just games that run.
+
+Each skill is a short working guide: what to do, in what order, sensible starting values, how to diagnose a problem, and how to tell when it is done. They work for web, iOS and Godot games, and most of the advice applies anywhere.
+
+## The skills
+
+| Skill | Use it for |
+|---|---|
+| [game-craft](skills/game-craft/SKILL.md) | Start here. The brief, the order of work, and which skill to use |
+| [finding-the-fun](skills/finding-the-fun/SKILL.md) | Prototyping, proving the core, deciding what to kill |
+| [core-loops](skills/core-loops/SKILL.md) | Loops, decisions, rewards, economy, healthy reasons to return |
+| [first-session](skills/first-session/SKILL.md) | The first minute, onboarding, tutorials |
+| [skill-progression](skills/skill-progression/SKILL.md) | Difficulty curves, mastery, retries, assists |
+| [game-feel](skills/game-feel/SKILL.md) | Motion, hitstop, shake, camera, juice |
+| [game-input](skills/game-input/SKILL.md) | Touch, keyboard, mouse, gamepad, forgiveness, latency |
+| [game-visuals](skills/game-visuals/SKILL.md) | Readability, art direction, lighting, frame rate |
+| [game-effects](skills/game-effects/SKILL.md) | Particles, impacts, telegraphs, shaders |
+| [game-audio](skills/game-audio/SKILL.md) | Sound design, mixing, adaptive music, platform audio |
+| [level-design](skills/level-design/SKILL.md) | Levels, encounters, pacing, wayfinding |
+| [game-balance](skills/game-balance/SKILL.md) | Numbers, counters, comebacks, bot simulation |
+| [game-ui-accessibility](skills/game-ui-accessibility/SKILL.md) | HUD, menus, text, contrast, options |
+| [multiplayer-and-social](skills/multiplayer-and-social/SKILL.md) | Playing together, families, invites, netcode |
+| [playtesting](skills/playtesting/SKILL.md) | Watching players, logging, deciding what to fix |
+
+## Install
+
+The skills follow the open [Agent Skills](https://agentskills.io/specification) format, so any agent that supports it can read the folders in `skills/`.
+
+For Claude Code, from a local copy:
+
+```bash
+claude plugin marketplace add ./game-craft-skills
+```
+
+```bash
+claude plugin install game-craft@game-craft-skills
+```
+
+Then ask for what you want ("the jump feels floaty", "new players quit in the first minute"), or start with `/game-craft:game-craft`.
+
+## How to read the numbers
+
+- **A number with a link** comes from that source. Often it is one game's value or one small study.
+- **A number without a link** is a starting point chosen for this repo. Change it as soon as you see someone play.
+- Where good sources disagree, the skill says so.
+
+An agent can check that a game works. Only people can tell you whether it is fun.
+
+## Where it comes from
+
+The skills are original text based on freely readable talks, articles, courses, papers and documentation. See [sources](docs/sources.md) for credits and licenses, and the [reading list](docs/reading-list.md) for books that go deeper. No book text is included.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). MIT licensed.

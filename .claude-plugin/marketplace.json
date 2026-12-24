@@ -1,0 +1,14 @@
+{
+  "name": "game-craft-skills",
+  "description": "Game design skills for coding agents.",
+  "owner": {
+    "name": "JD Conley"
+  },
+  "plugins": [
+    {
+      "name": "game-craft",
+      "source": "./",
+      "description": "Game design skills for coding agents, from finding the fun to playtesting it."
+    }
+  ]
+}

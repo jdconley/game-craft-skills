@@ -1,0 +1,82 @@
+# Sources
+
+What the skills draw on. Everything is restated in original words. Links go to the author, publisher or host we read.
+
+**How closely these were read.** Many web pages were read through a tool that condenses a page rather than showing every word, so check the original before quoting it. "Part" means only some of the work was read. "Second-hand" means we read an account, not the original. Where no license is listed, assume all rights reserved.
+
+## Fun, loops and motivation
+
+- Robin Hunicke, Marc LeBlanc, Robert Zubek, [MDA](https://users.cs.northwestern.edu/~hunicke/MDA.pdf). Read in full.
+- Raph Koster, [Game design is simple, actually](https://www.raphkoster.com/?p=48717).
+- Daniel Cook, [The Chemistry of Game Design](https://www.gamedeveloper.com/design/the-chemistry-of-game-design), [Loops and Arcs](https://lostgarden.com/2012/04/30/loops-and-arcs/), [Value chains](https://lostgarden.com/2021/12/12/value-chains/), [Designing game content architectures](https://lostgarden.com/2021/01/04/designing-game-content-architectures/).
+- Ian Schreiber, [Game Design Concepts](https://gamedesignconcepts.wordpress.com/) and [Game Balance Concepts](https://gamebalanceconcepts.wordpress.com/). CC BY 3.0 US. Part.
+- Edward Deci, Richard Koestner, Richard Ryan, [Extrinsic Rewards and Intrinsic Motivation in Education](https://www.selfdeterminationtheory.org/SDT/documents/2001_DeciKoestnerRyan.pdf). Part.
+- José Zagal, Staffan Björk, Chris Lewis, [Dark Patterns in the Design of Games](https://gup.ub.gu.se/file/101018).
+- Sebastian Deterding, Jaakko Stenros, Markus Montola, [Against "Dark Game Design Patterns"](https://eprints.whiterose.ac.uk/156460/1/DiGRA_2020_paper_189.pdf).
+- Apple, [App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/). Part.
+
+## Onboarding, difficulty, balance and testing
+
+- [Tutorial tips from George Fan](https://gamedeveloper.com/design/gdc-2012-10-tutorial-tips-from-i-plants-vs-zombies-i-creator-george-fan). Second-hand account of a talk.
+- Celia Hodent, [onboarding](https://celiahodent.com/gamers-brain-ux-onboarding/) and [engagement](https://celiahodent.com/gamers-brain-part-3-ux-engagement-immersion-retention-gdc17-talk/) talks.
+- Koichi Hayashida, [interview on Super Mario 3D Land](https://www.gamedeveloper.com/design/the-structure-of-fun-learning-from-i-super-mario-3d-land-i-s-director).
+- Jesper Juul, [Fear of Failing?](https://jesperjuul.net/text/fearoffailing/) and [on lost time](https://jesperjuul.net/text/losttime/).
+- Robin Hunicke, Vernell Chapman, [AI for Dynamic Difficulty Adjustment](https://users.cs.northwestern.edu/~hunicke/pubs/Hamlet.pdf). Read in full.
+- David Sirlin, [Balancing Multiplayer Games](https://www.sirlin.net/articles/balancing-multiplayer-games-part-1-definitions). Parts 1 to 3.
+- Experimental Gameplay Project, [How to Prototype a Game in Under 7 Days](https://www.gamedeveloper.com/game-platforms/how-to-prototype-a-game-in-under-7-days).
+- Wikipedia, [RITE Method](https://en.wikipedia.org/wiki/RITE_Method). Second-hand; the original paper was not available.
+- Poki, [easy access](https://developers.poki.com/guide/easy-access) and [a developer interview](https://poki.com/blog/developer-spotlight-blumgi-games-part-1). CrazyGames, [launch metrics](https://docs.crazygames.com/resources/basic-launch-metrics/) and [first frame](https://docs.crazygames.com/resources/getting-to-the-first-frame/).
+- Apple, [onboarding for games](https://developer.apple.com/app-store/onboarding-for-games/) and [onboarding guidelines](https://developer.apple.com/design/human-interface-guidelines/onboarding).
+
+## Feel, input and camera
+
+- Steve Swink, [Game Feel: The Secret Ingredient](https://www.gamedeveloper.com/design/game-feel-the-secret-ingredient) and [Principles of Virtual Sensation](https://www.gamedeveloper.com/design/principles-of-virtual-sensation).
+- Maddy Thorson, [Celeste & Forgiveness](https://maddymakesgames.com/articles/celeste_and_forgiveness/index.html). Noel Berry and Maddy Thorson, [Celeste player source](https://github.com/NoelFB/Celeste/blob/master/Source/Player/Player.cs). MIT. Part.
+- Martin Pichlmair, Mads Johansen, [Designing Game Feel: A Survey](https://arxiv.org/abs/2011.09201). Part.
+- Glenn Fiedler, [Fix Your Timestep!](https://gafferongames.com/post/fix_your_timestep/).
+- Itay Keren, [Scroll Back](https://www.gamedeveloper.com/design/scroll-back-the-theory-and-practice-of-cameras-in-side-scrollers).
+- Josh Sutphin, [Doing Thumbstick Dead Zones Right](https://www.gamedeveloper.com/business/doing-thumbstick-dead-zones-right).
+- [Measuring Responsiveness in Video Games](https://www.gamedeveloper.com/design/measuring-responsiveness-in-video-games).
+- [SmashWiki on hitlag](https://www.ssbwiki.com/Hitlag). CC BY-SA 4.0.
+- Nielsen Norman Group, [animation duration](https://www.nngroup.com/articles/animation-duration/).
+- The trauma approach to screen shake is credited to Squirrel Eiserloh. We read implementations that credit him, such as [Bevy's example](https://bevy.org/examples/camera/2d-screen-shake/), not his talk.
+
+## Visuals and effects
+
+- Jason Mitchell, Moby Francke, Dhabih Eng, [Illustrative Rendering in Team Fortress 2](https://www.cs.princeton.edu/courses/archive/fall07/cos597B/papers/mitchell-team-fortress.pdf). Part.
+- Valve, [Dota 2 character art guide](https://help.steampowered.com/en/faqs/view/0688-7692-4D5A-1935).
+- Riot Games, [Clarity in League](https://www.leagueoflegends.com/en-us/news/dev/clarity-in-league/) and [Anatomy of a missile](https://realtimevfx.com/t/anatomy-of-a-league-of-legends-missile-part-2-what-are-we-communicating-with-our-vfx/13062).
+- Daniel Shiffman, [particle systems](https://natureofcode.com/particles/). CC BY-NC-SA 4.0.
+- Patricio Gonzalez Vivo, Jen Lowe, [The Book of Shaders](https://thebookofshaders.com/). Part.
+- [Godot documentation](https://docs.godotengine.org/en/stable/). CC BY 3.0. Part.
+- MDN, [WebGL best practices](https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API/WebGL_best_practices). CC BY-SA.
+
+## Sound
+
+- Chris Wilson, [A Tale of Two Clocks](https://web.dev/articles/audio-scheduling).
+- MDN, [Web Audio best practices](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API/Best_practices). CC BY-SA.
+- Apple, [Playing audio](https://developer.apple.com/design/human-interface-guidelines/playing-audio) and [Playing haptics](https://developer.apple.com/design/human-interface-guidelines/playing-haptics).
+- FMOD, [Mixing](https://www.fmod.com/docs/2.03/studio/mixing.html). Part.
+- Winifred Phillips, [vertical layering](https://www.gamedeveloper.com/game-platforms/pure-vertical-layering-for-game-music-composers-from-spyder-to-sackboy-gdc-2021-) and [horizontal resequencing](https://www.gamedeveloper.com/audio/horizontal-resequencing-and-dynamic-transitions-for-game-music-composers).
+- ITU, [Report BS.2434](https://www.itu.int/dms_pub/itu-r/opb/rep/R-REP-BS.2434-2018-PDF-E.pdf), which cites Sony's loudness guidance. Part.
+
+## Levels, interface and accessibility
+
+- [The Level Design Book](https://book.leveldesignbook.com/). CC BY-NC-SA 4.0. Part.
+- Dan Taylor, [Ten Principles of Good Level Design](https://www.gamedeveloper.com/design/ten-principles-of-good-level-design-part-1-).
+- Ken Birdwell, [The Cabal](https://www.gamedeveloper.com/design/the-cabal-valve-s-design-process-for-creating-i-half-life-i-).
+- Andrew Yoder, [The Door Problem of Combat Design](https://andrewyoderdesign.blog/2019/08/04/the-door-problem-of-combat-design/).
+- Microsoft, [Xbox Accessibility Guidelines](https://docs.xbox.com/build/game-principles/accessibility/xbox-accessibility-guidelines). Part.
+- [Game Accessibility Guidelines](https://gameaccessibilityguidelines.com/).
+- W3C, [Three Flashes or Below Threshold](https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html).
+- Apple, [Designing for games](https://developer.apple.com/design/human-interface-guidelines/designing-for-games) and [Game controls](https://developer.apple.com/design/human-interface-guidelines/game-controls).
+
+## Playing together
+
+- Daniel Cook, [What I've learned about designing multiplayer games so far](https://www.gamedeveloper.com/design/what-i-ve-learned-about-designing-multiplayer-games-so-far), and, with others, [Kind Games](https://lostgarden.com/2023/07/08/kind-games-designing-for-prosocial-multiplayer/).
+- Raph Koster, [The Trust Spectrum](https://www.gamedeveloper.com/design/the-trust-spectrum).
+- Gabriel Gambetta, [Fast-Paced Multiplayer](https://www.gabrielgambetta.com/client-server-game-architecture.html).
+- Glenn Fiedler, [Snapshot Interpolation](https://gafferongames.com/post/snapshot_interpolation/) and [Deterministic Lockstep](https://gafferongames.com/post/deterministic_lockstep/).
+- Infil, [netcode explainer](https://words.infil.net/w02-netcode-p5.html). Part.
+- Pais and others, [Promoting Family Play through Asymmetric Game Design](https://publikationen.bibliothek.kit.edu/1000170481/152879727). Small study. Part.
+- Nintendo Life, [interview with Jackbox Games](https://www.nintendolife.com/features/time-to-laughter-is-like-zero-jackbox-games-ceo-on-quiplash-t-shirts-and-10-years-of-party-packs).
