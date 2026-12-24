@@ -54,10 +54,27 @@ Goal: many choices are worth making, and the winner is usually the player who ch
 ## Bot simulation recipe
 
 1. Write three bots: random, greedy, and one per strategy you care about.
-2. Play each pairing at least 1,000 times, swapping seats.
+2. One-on-one: play each pairing at least 1,000 times, swapping seats. Three or more players: see below.
 3. Report win rate, match length, lead changes, first-player advantage, and use of each option.
+   Also report when each signature event first happens and how often per round. A fair game can still hide its best moment.
 4. Flag any option used far more or less than its peers, any seat that wins too often, and rounds decided early.
 5. Treat results as leads to investigate. Bots do not know what is fun, and weak bots hide strong strategies.
+
+### Free-for-all
+
+- A fair win rate is 1/N, not 50%. With five players it is 20%.
+- Swap one player's strategy and keep the seeds and opponents the same. Then the swap is the only cause. Rotate that player through every seat in both runs.
+- Report average place as well as win rate. A strategy that always comes second never wins, but it is not weak. A fair average place is (N + 1) / 2, so 3 with five players.
+- State the margin of error. The standard error of a win rate is `sqrt(p * (1 - p) / n)`, so 320 rounds at 20% gives about plus or minus 2.2 points. Never call a winner inside that. Up to about twice that is still weak evidence, so run more rounds.
+
+### Weaker players
+
+Bots of equal skill hide how a newcomer fares.
+
+1. Take a competent bot and weaken it in steps: let it re-decide less often, and add error to its aim or steering.
+2. Play each step against full-strength bots, on the same seeds.
+3. Chart average place at each step. A gentle slope leaves room to learn. A sudden drop to last means small mistakes cost too much.
+4. Call these simulated players in the report. They are not real people, so confirm with `playtesting`.
 
 ## If this happens, suspect this
 
@@ -68,11 +85,13 @@ Goal: many choices are worth making, and the winner is usually the player who ch
 | Leads never change | Runaway feedback loop | See snowballs above |
 | First player wins too often | Seat advantage | Compensate the second seat, or shorten turn one |
 | Matches drag | Defence beats offence | Shrinking space, rising stakes, sudden death |
+| Bots finish level, newcomers finish last | Only equal skill was tested | Weaken one bot in steps |
 
 ## Done when
 
 - [ ] No option is always right, and none is never right.
 - [ ] A losing player still has a real chance, or the match is nearly over.
 - [ ] You can explain each number, or have marked it as a guess.
+- [ ] Simulated win rates come with the number of rounds and the margin of error.
 
 Related: `core-loops` for economies, `multiplayer-and-social`, `playtesting`.

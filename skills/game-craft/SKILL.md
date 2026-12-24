@@ -10,7 +10,7 @@ Goal: work on the thing that most limits the player's experience right now, in t
 
 ## Write the brief first
 
-Create or update `docs/game-brief.md` in the game's repo. Keep it to one page. If the project already has a design doc, use that instead and fill in what is missing.
+If you were asked only for a review, go to "Review mode" below. Otherwise create or update `docs/game-brief.md` in the game's repo. Keep it to one page. If the project already has a design doc, use that instead and fill in what is missing.
 
 ```text
 Promise:      You are ___, you ___, and it feels ___.
@@ -42,6 +42,21 @@ Later layers cannot rescue earlier ones.
 
 `playtesting` applies at every step. For a multiplayer game, move step 10 up to step 2, because it changes the architecture.
 
+## Review mode
+
+Use this when the request is to review, critique or diagnose, not to change anything.
+
+1. **Change nothing in the project.** Put the brief in your answer, or skip it if a design doc exists. Keep logs and test output outside the repo.
+2. **Play as a new player.** Start with no saved data and read only what the game shows you. Log the time of each first: input, success, reward, confusion, signature moment, end of a round.
+3. **Compare the promise with the first minute.** List what the title screen, store text and design doc promise. Mark each one as delivered, late or missing.
+4. **Run whatever simulation exists.** `game-balance` covers how to read the results.
+5. **Report**, in this order:
+   - The few fixes that matter most, three to five by default. Give the evidence for each: a time, a screenshot, a count.
+   - What already works and should be left alone.
+   - What you did not test.
+
+If a finding goes against a deliberate choice in the design doc, say so. Name the choice, show the evidence, and leave the decision to the owner.
+
 ## Diagnose a complaint
 
 | They say | Look first at |
@@ -53,6 +68,7 @@ Later layers cannot rescue earlier ones.
 | "It's chaos" | `game-visuals`: too much shouting at once |
 | "It gets samey" | `skill-progression`, `level-design` |
 | "It's a grind" | `core-loops` economy section |
+| "I had no idea I was winning" | `core-loops`: value that pays out later |
 | "Fun with friends, dead alone" | `multiplayer-and-social` |
 
 ## How to work

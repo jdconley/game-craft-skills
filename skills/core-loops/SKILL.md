@@ -52,6 +52,16 @@ Some content gives its value once: a cutscene, a puzzle solution, a story beat. 
 - Several small gains usually beat one large one. Do not stack your best moments together.
 - If drops are random, guarantee one after a dry spell.
 
+## Value that pays out later
+
+Some games earn points all the time but pay them in one lump much later. Until then the score says "you're losing" to a player who is doing well.
+
+- **Show value as it is earned**, close to what earns it. Prefer something that grows, such as a pile or a gauge, to a line of text.
+- **Keep it apart from what is banked.** Two amounts, two looks, never one blended total.
+- **Show what is still at risk**, and what could take it away.
+- **Make the payout a transfer.** What built up visibly moves into the total. A number that just appears explains nothing.
+- **Keep it honest.** The amount shown is what would be paid right now, with caps, splits and multipliers applied. Use the same function for the display and the payout.
+
 ## Economy
 
 1. **Trace every resource forward** until it reaches something players care about. A resource that leads nowhere is a chore. ([Cook, value chains](https://lostgarden.com/2021/12/12/value-chains/))
@@ -87,6 +97,7 @@ On iOS, [odds must be shown before buying random items, and bought currency may 
 | Stop using a verb | Nothing needs it any more | New use, or cut it |
 | Always choose the same thing | Obvious answer | Add a trade-off |
 | Choose at random | No information | Show consequences |
+| Think they are losing while doing well | Earnings build up unseen | Show the unbanked amount growing |
 | Play only for the daily bonus | The loop is weak | Hide the bonus in a test, fix the loop |
 
 ## Done when
@@ -95,6 +106,7 @@ On iOS, [odds must be shown before buying random items, and bought currency may 
 - [ ] The moment loop is fun with all rewards turned off.
 - [ ] Each pass contains a choice two good players could disagree about.
 - [ ] The economy table has been run for three player types.
+- [ ] Anything earned but not yet paid is on screen, and matches what would be paid.
 - [ ] Nothing punishes a week away.
 
 Related: `finding-the-fun`, `game-balance`, `skill-progression`.

@@ -112,6 +112,7 @@ Route shake, freeze, flash and vibration through one module with a 0 to 1 multip
 | Weak | Target does not react, no sound, no freeze. Check these before shake |
 | Slippery | Low friction, no extra push when reversing |
 | Jittery | No interpolation, or camera and target updated on different clocks |
+| Hollow payout | The total jumps with no visible source. Move the earnings into it, and tick the total as they land |
 | Messy | Everything is at maximum |
 | Nauseating | Vertical follow, constant shake, sudden camera starts |
 
