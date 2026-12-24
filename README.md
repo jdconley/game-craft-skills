@@ -28,10 +28,10 @@ Each skill is a short working guide: what to do, in what order, sensible startin
 
 The skills follow the open [Agent Skills](https://agentskills.io/specification) format, so any agent that supports it can read the folders in `skills/`.
 
-For Claude Code, from a local copy:
+For Claude Code:
 
 ```bash
-claude plugin marketplace add ./game-craft-skills
+claude plugin marketplace add jdconley/game-craft-skills
 ```
 
 ```bash
