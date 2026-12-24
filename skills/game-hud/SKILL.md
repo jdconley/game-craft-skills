@@ -151,6 +151,8 @@ One place, one message at a time. Material Design has the same rule for its brie
 - Merge repeats: one "+3", not three "+1".
 - Throw away anything that is no longer true when its turn comes.
 - Never cover a control or the player's character.
+- Labels in the world collide too, and they move, so one screenshot will not show it. Rank them the same way. When two want the same spot, hide the lower one: a jam bar beats a hint about your next place.
+- An open menu hides messages. Nothing should peek out from behind it.
 - If missing a message would leave the player stuck, make it readable again in pause. Players should be able to [review goals at any time](https://docs.xbox.com/build/game-principles/accessibility/xag-deep-dives/xag-109-objective-clarity).
 
 ## 7. Keep it small
