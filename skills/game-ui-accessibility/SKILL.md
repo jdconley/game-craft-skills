@@ -1,25 +1,14 @@
 ---
 name: game-ui-accessibility
-description: Design game HUDs, menus, prompts and settings that are readable, reachable and accessible across phone, tablet, desktop and TV. Use when building or reviewing game UI, text size, contrast, touch targets, focus navigation, subtitles, settings or accessibility options.
+description: Make game menus, settings, prompts and text readable, reachable and accessible across phone, tablet, desktop and TV. Use when building or reviewing menus, pause or settings screens, text size, contrast, touch target size, focus navigation, subtitles, remapping or accessibility options. For what belongs on screen during play, use game-hud.
 license: MIT
 ---
 
 # Game UI and accessibility
 
-Goal: the right information, in the right place, at the right moment, for as many people as possible.
+Goal: as many people as possible can read it, reach it and use it.
 
-## Decide what is on screen
-
-For each element, ask which decision it supports.
-
-| Answer | Do |
-|---|---|
-| None | Delete it |
-| Now and then | Show it when it changes, then fade |
-| All the time | Put it near where the player is already looking |
-| Emergency | Use two channels, for example an edge glow and a sound |
-
-Prefer putting information in the world: a cracked shield, a slower limp, a brighter engine. Check that it still reads on the smallest screen.
+`game-hud` decides what is on screen during play, where it goes and how it looks. Do that first, then check the result here.
 
 ## Defaults that must be right
 
@@ -100,4 +89,4 @@ Make them reachable before the first round.
 
 These guidelines are design help. Following them does not prove legal compliance. For wider coverage, see the [Game Accessibility Guidelines](https://gameaccessibilityguidelines.com/).
 
-Related: `game-input`, `game-visuals`, `game-audio`.
+Related: `game-hud`, `game-input`, `game-visuals`, `game-audio`.

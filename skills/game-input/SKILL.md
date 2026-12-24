@@ -145,4 +145,4 @@ function stick(x: number, y: number, inner = 0.15, outer = 0.95) {
 - [ ] Holds and button mashing have an alternative.
 - [ ] Someone has used the real device. A simulator does not test thumbs.
 
-Related: `game-feel`, `game-ui-accessibility`.
+Related: `game-feel`, `game-hud`, `game-ui-accessibility`.

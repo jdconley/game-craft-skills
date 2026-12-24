@@ -31,7 +31,7 @@ Later layers cannot rescue earlier ones.
 
 1. Is the bare toy pleasant? `finding-the-fun`
 2. Do the controls do what the player meant? `game-input`
-3. Can the player see what matters? `game-visuals`
+3. Can the player see what matters? `game-visuals`, `game-hud`
 4. Does every action answer back? `game-feel`, `game-effects`, `game-audio`
 5. Is there a reason to go again? `core-loops`
 6. Does a stranger get it in a minute? `first-session`
@@ -47,7 +47,7 @@ Later layers cannot rescue earlier ones.
 Use this when the request is to review, critique or diagnose, not to change anything.
 
 1. **Change nothing in the project.** Put the brief in your answer, or skip it if a design doc exists. Keep logs and test output outside the repo.
-2. **Play as a new player.** Start with no saved data and read only what the game shows you. Log the time of each first: input, success, reward, confusion, signature moment, end of a round.
+2. **Play as a new player.** Start with no saved data and read only what the game shows you. Log the time of each first: input, success, reward, confusion, signature moment, end of a round. Capture the busiest moment on the smallest and largest screens, and count what is on it (`game-hud`).
 3. **Compare the promise with the first minute.** List what the title screen, store text and design doc promise. Mark each one as delivered, late or missing.
 4. **Run whatever simulation exists.** `game-balance` covers how to read the results.
 5. **Report**, in this order:
@@ -66,6 +66,8 @@ If a finding goes against a deliberate choice in the design doc, say so. Name th
 | "It feels cheap" or "floaty" | `game-feel`, `game-input`, `game-audio` |
 | "It's unfair" | `game-input` forgiveness, telegraphs in `game-effects`, then `game-balance` |
 | "It's chaos" | `game-visuals`: too much shouting at once |
+| "There's too much on screen" | `game-hud`: audit and cut |
+| "It looks generic" or "like a web app" | `game-hud`: take the look from the world. Then `game-visuals` |
 | "It gets samey" | `skill-progression`, `level-design` |
 | "It's a grind" | `core-loops` economy section |
 | "I had no idea I was winning" | `core-loops`: value that pays out later |

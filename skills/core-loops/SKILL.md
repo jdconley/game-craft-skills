@@ -56,7 +56,7 @@ Some content gives its value once: a cutscene, a puzzle solution, a story beat. 
 
 Some games earn points all the time but pay them in one lump much later. Until then the score says "you're losing" to a player who is doing well.
 
-- **Show value as it is earned**, close to what earns it. Prefer something that grows, such as a pile or a gauge, to a line of text.
+- **Show value as it is earned**, close to what earns it. Prefer something that grows, such as a pile or a gauge, to a line of text. On the thing itself is better than one more HUD element (`game-hud`).
 - **Keep it apart from what is banked.** Two amounts, two looks, never one blended total.
 - **Show what is still at risk**, and what could take it away.
 - **Make the payout a transfer.** What built up visibly moves into the total. A number that just appears explains nothing.

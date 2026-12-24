@@ -71,6 +71,20 @@ What the skills draw on. Everything is restated in original words. Links go to t
 - W3C, [Three Flashes or Below Threshold](https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html).
 - Apple, [Designing for games](https://developer.apple.com/design/human-interface-guidelines/designing-for-games) and [Game controls](https://developer.apple.com/design/human-interface-guidelines/game-controls).
 
+## Heads-up displays
+
+- Greg Wilson, [Off With Their HUDs!](https://www.gamedeveloper.com/design/off-with-their-huds-rethinking-the-heads-up-display-in-console-game-design). An opinion piece from 2006, with many examples.
+- Erik Fagerholt, Magnus Lorentzon, [Beyond the HUD](https://publications.lib.chalmers.se/records/fulltext/111921.pdf). Master's thesis with EA DICE on first-person shooters. Part: the abstract, background and first two guidelines.
+- Margaree Peacocke and others, [An empirical comparison of first-person shooter information displays](https://www.yorku.ca/mack/ec2018.html). Four small lab experiments, about 20 to 24 regular players each, one display at a time.
+- Alexandria Neonakis, [How we made The Last of Us's interface work so well](https://kotaku.com/how-we-made-the-last-of-uss-interface-work-so-well-1571841317).
+- [Interview with Dino Ignacio on Dead Space 3](https://www.killscreen.com/how-dead-space-3-pulled-dieter-rams-and-instagram/).
+- [Notes on Nintendo's CEDEC 2017 talk about Breath of the Wild's UI](https://www.thefamicast.com/2017/12/part-2-immersive-impressionable-ui.html). Second-hand: a translation of a Japanese press report.
+- Apple, [Design great interfaces for handheld games](https://developer.apple.com/videos/play/meet-with-apple/243), from its transcript, and [Layout](https://developer.apple.com/design/human-interface-guidelines/layout). [QA1531](https://developer.apple.com/library/archive/qa/qa1531/_index.html) on stroked text.
+- Epic Games, [Designing for mobile in Fortnite](https://dev.epicgames.com/documentation/fortnite/designing-for-mobile-in-fortnite).
+- Steven Hoober, [How Do Users Really Hold Mobile Devices?](https://www.uxmatters.com/mt/archives/2013/02/how-do-users-really-hold-mobile-devices.php), 1,333 observations in public places, 780 of them touching the screen, and [Design for Fingers, Touch, and People, Part 3](https://www.uxmatters.com/mt/archives/2017/07/design-for-fingers-touch-and-people-part-3.php). About phones in general, not games.
+- Google, [Snackbars and toasts](https://m1.material.io/components/snackbars-toasts.html), from the first version of Material Design. Written for apps.
+- MDN, [paint-order](https://developer.mozilla.org/en-US/docs/Web/CSS/paint-order), [env()](https://developer.mozilla.org/en-US/docs/Web/CSS/env) and [viewport](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/meta/name/viewport). CC BY-SA.
+
 ## Playing together
 
 - Daniel Cook, [What I've learned about designing multiplayer games so far](https://www.gamedeveloper.com/design/what-i-ve-learned-about-designing-multiplayer-games-so-far), and, with others, [Kind Games](https://lostgarden.com/2023/07/08/kind-games-designing-for-prosocial-multiplayer/).

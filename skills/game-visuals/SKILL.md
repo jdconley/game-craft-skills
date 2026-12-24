@@ -31,6 +31,7 @@ Teams, danger and rarity must differ by shape or pattern as well as hue.
 - Choose rules, not references: "flat shapes, one light, no outlines, three hues per scene". Write them down where the next asset maker will see them.
 - One consistent simple style beats mixed detailed ones. Mixed asset packs show most in scale, outline weight, texture density and lighting. Fix those four first.
 - For generated or bought assets, normalise palette, scale and outline before they enter the game.
+- The HUD follows the same rules as the world. `game-hud` shows how to take its look from there.
 - A single shared palette texture gives low-poly scenes unity and cheap batching.
 
 A cheap stylised 3D look, based on the approach in Valve's paper:
@@ -82,4 +83,4 @@ Budgets: 16.7 ms per frame for 60 fps, 8.3 ms for 120, 33.3 ms for 30. Hold a st
 - [ ] Nothing important is shown by hue alone.
 - [ ] Frame time holds in the worst scene on the weakest device, or you have said it was not measured.
 
-Related: `game-effects`, `game-ui-accessibility`, `level-design`.
+Related: `game-hud`, `game-effects`, `game-ui-accessibility`, `level-design`.
