@@ -1,6 +1,6 @@
 # Game Craft Skills
 
-Game design knowledge written for coding agents. Sixteen skills that help an agent build games that are fun, easy to get into and good to play again, not just games that run.
+Game design knowledge written for coding agents. Seventeen skills that help an agent build games that are fun, easy to get into and good to play again, not just games that run.
 
 Each skill is a short working guide: what to do, in what order, sensible starting values, how to diagnose a problem, and how to tell when it is done. They work for web, iOS and Godot games, and most of the advice applies anywhere.
 
@@ -21,7 +21,8 @@ Each skill is a short working guide: what to do, in what order, sensible startin
 | [level-design](skills/level-design/SKILL.md) | Levels, encounters, pacing, wayfinding |
 | [game-balance](skills/game-balance/SKILL.md) | Numbers, counters, comebacks, bot simulation |
 | [game-hud](skills/game-hud/SKILL.md) | What is on screen during play: cutting it down, making it fit the world, phone to desktop |
-| [game-ui-accessibility](skills/game-ui-accessibility/SKILL.md) | Menus, text, contrast, settings, accessibility options |
+| [game-menus](skills/game-menus/SKILL.md) | Title screen, lobby, shop, pause and results that look like the game, not a web page |
+| [game-ui-accessibility](skills/game-ui-accessibility/SKILL.md) | Text, contrast, focus, settings, accessibility options |
 | [multiplayer-and-social](skills/multiplayer-and-social/SKILL.md) | Playing together, families, invites, netcode |
 | [playtesting](skills/playtesting/SKILL.md) | Watching players, logging, deciding what to fix |
 

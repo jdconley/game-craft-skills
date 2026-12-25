@@ -196,4 +196,4 @@ A person should do the five-second test. A fresh agent with no context can stand
 - [ ] Important cues still use two channels.
 - [ ] Someone has held a real phone and played it, or you have said nobody has.
 
-Related: `game-visuals`, `game-ui-accessibility`, `game-input`, `core-loops`.
+Related: `game-menus` to carry this look to the screens outside play, `game-visuals`, `game-ui-accessibility`, `game-input`, `core-loops`.
