@@ -84,4 +84,4 @@ Rank by how many people were stopped, then by how early it happened. Fix the ear
 - [ ] You have checked that the change worked, with different people.
 - [ ] Open questions are written down as open.
 
-Related: `first-session`, `finding-the-fun`.
+Related: `first-session`, `finding-the-fun`, and `game-publishing` once strangers ask to play again.
