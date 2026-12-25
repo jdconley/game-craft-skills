@@ -69,4 +69,4 @@ Measured targets from web portals, useful as a sanity check: CrazyGames asks for
 - [ ] Returning players see none of it.
 - [ ] You log the step at which each new player stopped.
 
-Related: `skill-progression` for what comes after, `playtesting` for how to watch.
+Related: `game-menus` for the title screen itself, `skill-progression` for what comes after, `playtesting` for how to watch.

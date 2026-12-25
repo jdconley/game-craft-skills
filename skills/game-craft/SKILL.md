@@ -31,7 +31,7 @@ Later layers cannot rescue earlier ones.
 
 1. Is the bare toy pleasant? `finding-the-fun`
 2. Do the controls do what the player meant? `game-input`
-3. Can the player see what matters? `game-visuals`, `game-hud`
+3. Can the player see what matters? `game-visuals`, `game-hud`, then `game-menus` in the same style
 4. Does every action answer back? `game-feel`, `game-effects`, `game-audio`
 5. Is there a reason to go again? `core-loops`
 6. Does a stranger get it in a minute? `first-session`
@@ -68,6 +68,7 @@ If a finding goes against a deliberate choice in the design doc, say so. Name th
 | "It's chaos" | `game-visuals`: too much shouting at once |
 | "There's too much on screen" | `game-hud`: audit and cut |
 | "It looks generic" or "like a web app" | `game-hud`: take the look from the world. Then `game-visuals` |
+| "The menus feel webby" or "like another game" | `game-menus`: rebuild them from the HUD's parts |
 | "It gets samey" | `skill-progression`, `level-design` |
 | "It's a grind" | `core-loops` economy section |
 | "I had no idea I was winning" | `core-loops`: value that pays out later |

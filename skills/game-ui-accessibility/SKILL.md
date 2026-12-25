@@ -1,6 +1,6 @@
 ---
 name: game-ui-accessibility
-description: Make game menus, settings, prompts and text readable, reachable and accessible across phone, tablet, desktop and TV. Use when building or reviewing menus, pause or settings screens, text size, contrast, touch target size, focus navigation, subtitles, remapping or accessibility options. For what belongs on screen during play, use game-hud.
+description: Make game menus, settings, prompts and text readable, reachable and accessible across phone, tablet, desktop and TV. Use when building or reviewing menus, pause or settings screens, text size, contrast, touch target size, focus navigation, subtitles, remapping or accessibility options. For what belongs on screen during play, use game-hud. For how menus look and are laid out, use game-menus.
 license: MIT
 ---
 
@@ -8,7 +8,7 @@ license: MIT
 
 Goal: as many people as possible can read it, reach it and use it.
 
-`game-hud` decides what is on screen during play, where it goes and how it looks. Do that first, then check the result here.
+`game-hud` decides what is on screen during play, where it goes and how it looks. `game-menus` does the same for every other screen. Do those first, then check the result here.
 
 ## Defaults that must be right
 
@@ -89,4 +89,4 @@ Make them reachable before the first round.
 
 These guidelines are design help. Following them does not prove legal compliance. For wider coverage, see the [Game Accessibility Guidelines](https://gameaccessibilityguidelines.com/).
 
-Related: `game-hud`, `game-input`, `game-visuals`, `game-audio`.
+Related: `game-hud`, `game-menus`, `game-input`, `game-visuals`, `game-audio`.

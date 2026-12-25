@@ -1,7 +1,7 @@
 {
   "name": "game-craft",
-  "version": "0.2.0",
-  "description": "Game design skills for coding agents: fun, loops, first session, skill progression, feel, input, visuals, effects, sound, levels, HUD, UI, multiplayer and playtesting.",
+  "version": "0.3.0",
+  "description": "Game design skills for coding agents: fun, loops, first session, skill progression, feel, input, visuals, effects, sound, levels, HUD, menus, accessibility, multiplayer and playtesting.",
   "author": {
     "name": "JD Conley"
   },

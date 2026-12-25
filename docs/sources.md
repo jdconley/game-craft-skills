@@ -85,6 +85,18 @@ What the skills draw on. Everything is restated in original words. Links go to t
 - Google, [Snackbars and toasts](https://m1.material.io/components/snackbars-toasts.html), from the first version of Material Design. Written for apps.
 - MDN, [paint-order](https://developer.mozilla.org/en-US/docs/Web/CSS/paint-order), [env()](https://developer.mozilla.org/en-US/docs/Web/CSS/env) and [viewport](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/meta/name/viewport). CC BY-SA.
 
+## Menus and title screens
+
+- Masahiro Sakurai, [The Aims of UI](https://sourcegaming.info/2016/11/24/the-aims-of-ui-sakurais-famitsu-column-vol-515/), Famitsu column 515. A fan translation by Source Gaming.
+- Nintendo, [interview with an interface designer about Splatoon's typeface](https://www.nintendo.co.jp/jobs/keyword/18.html). A recruitment page, in Japanese.
+- Kotaku, [report on Katsura Hashino's comments about Persona and Metaphor menus](https://kotaku.com/-metaphor-refantazio-persona-5-menu-ui-hashino-1851667088). Second-hand: it quotes an interview in The Verge that we did not read.
+- Max Pears, [Setting the Tone: Main Menus are the Game](https://www.gamedeveloper.com/design/setting-the-tone-main-menus-are-the-game), and Declan Kolakowski, [Thematic Storytelling Through Menu Design](https://www.gamedeveloper.com/design/thematic-storytelling-through-menu-design). Opinion pieces with examples.
+- Indieklem, [8 better designed buttons](https://indieklem.substack.com/p/8-better-designed-buttons). One designer's advice. We read the text, not the pictures.
+- GameAnalytics, [How to create immersive game intros](https://www.gameanalytics.com/blog/create-immersive-game-intros). Company blog, about mobile games.
+- Apple, [The Life of a Button](https://developer.apple.com/videos/play/wwdc2018/804/), from its transcript. About apps.
+- Microsoft, Xbox Accessibility Guidelines [112, interface navigation](https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/112), and [113, focus handling](https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/113). Archived pages.
+- Steps, tests and the worked example come from restyling the menus of one game, a snowplow arena on web and iOS.
+
 ## Playing together
 
 - Daniel Cook, [What I've learned about designing multiplayer games so far](https://www.gamedeveloper.com/design/what-i-ve-learned-about-designing-multiplayer-games-so-far), and, with others, [Kind Games](https://lostgarden.com/2023/07/08/kind-games-designing-for-prosocial-multiplayer/).
