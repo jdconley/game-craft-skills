@@ -10,7 +10,7 @@ Goal: the right people can find the game, get what the page promised, and pay fo
 
 Publishing does not repair a game. If strangers do not ask for another go, go back to `finding-the-fun` and `playtesting`. A small public test is still useful before that, so long as it is called a test.
 
-**Store rules change every few months.** The facts here were checked on 25 December 2026. Open the linked page again before anyone pays, signs or announces a date.
+**Store rules change every few months.** The facts here were checked on 25 and 26 December 2026. Open the linked page again before anyone pays, signs or announces a date.
 
 ## What the agent may do
 
@@ -48,7 +48,7 @@ Some choices close others. Write down which of these you are about to use, and g
 |---|---|
 | Poki's web exclusive deal | Every other web portal, plus Discord and YouTube Playables, for [5 years by default](https://developers.poki.com/guide/revenue-deal-types). Steam, mobile and consoles stay open |
 | Putting the game on other web platforms first | Often Poki's revenue share. Games already live elsewhere may be [offered a one-time flat fee](https://developers.poki.com/guide/revenue-deal-types) with no exclusivity. The pages we read do not say whether a playable itch.io page counts, so ask before you put one up |
-| CrazyGames' optional exclusivity | Other portals for 2 months, in return for a bonus (search extract, so confirm it) |
+| CrazyGames' optional exclusivity | Other browser game sites for 2 months from its full launch, in return for [50% more pay in those months](https://files.crazygames.com/documents/developer_terms_20250818.pdf). Steam and mobile stay open |
 | Joining a Steam Next Fest | Every later one. [One per game](https://partner.steamgames.com/doc/marketing/upcoming_events/nextfest) |
 | Releasing on Steam, Early Access included | Next Fest. It is for games [never released on Steam](https://partner.steamgames.com/doc/marketing/upcoming_events/nextfest), so a web version does not rule you out by itself |
 | Slipping a Steam date by over a day in the last two weeks | The game [leaves the Personal Calendar](https://partner.steamgames.com/doc/marketing/visibility/personalcalendar) until it is out |
@@ -72,7 +72,7 @@ Not ours:          fonts, music, sounds, plug-ins, and the license for each
 Log:               date | store | what was sent | answer | days waited | what we changed
 ```
 
-Fill in the AI line as you work. Steam asks about [AI-made content that players see or hear](https://partner.steamgames.com/doc/gettingstarted/contentsurvey), and about guardrails if the game generates content while running. Coding help is not what that question is about. If you made the art or the text, it is. We did not find the web portals' or Google Play's rules on AI-made art, so ask them. Keep the tool's name and license terms for each such asset.
+Fill in the AI line as you work. Steam asks about [AI-made content that players see or hear](https://partner.steamgames.com/doc/gettingstarted/contentsurvey), and about guardrails if the game generates content while running. Coding help is not what that question is about. If you made the art or the text, it is. Yandex Games [allows AI-made art but bans live AI](https://yandex.com/dev/games/doc/en/concepts/requirements). CrazyGames' contract does not mention AI. We did not find rules on it from Poki, YouTube or Google Play either, so ask them. Keep the tool's name and license terms for each such asset.
 
 ## 4. Plan backward from the date
 
