@@ -36,7 +36,7 @@ Do not start at 4. Good timing at level 2 beats a badly tuned level 4.
 
 **Motion matching** drops most of the state machine. Many times a second the system picks the recorded frame that best fits the current pose and the path the player wants. It needs plenty of clean motion data and careful tuning.
 
-In [Unreal](https://dev.epicgames.com/documentation/en-us/unreal-engine/motion-matching-in-unreal-engine), begin with the free [Game Animation Sample](https://dev.epicgames.com/documentation/en-us/unreal-engine/game-animation-sample-project-in-unreal-engine) and put your own character into it. Epic advises using as few path samples as possible. Track the feet for walking, and the hands for climbing. Unreal 5.9 also has a new animation framework. It is Experimental, so do not ship on it yet.
+In [Unreal](https://dev.epicgames.com/documentation/en-us/unreal-engine/motion-matching-in-unreal-engine), begin with the free [Game Animation Sample](https://dev.epicgames.com/documentation/en-us/unreal-engine/game-animation-sample-project-in-unreal-engine) and put your own character into it. Use it to learn. It relies on Choosers, which the [5.9 docs](https://dev.epicgames.com/documentation/en-us/unreal-engine/experimental-features) list as Experimental, so check each part before you ship it. Epic advises using as few path samples as possible. Track the feet for walking, and the hands for climbing. Unreal 5.9 also has a new animation framework. It is Experimental, so do not ship on it yet.
 
 ## Process
 
@@ -67,9 +67,12 @@ In [Unreal](https://dev.epicgames.com/documentation/en-us/unreal-engine/motion-m
 ```js
 // Moves half of the remaining distance every `halfLife` seconds, at any frame rate.
 export function damp(value, goal, halfLife, dt) {
+  if (halfLife <= 0) return goal;
   return goal + (value - goal) * Math.pow(2, -dt / halfLife);
 }
 ```
+
+It is exact for a goal that stays still. Behind a moving goal, the lag still varies slightly with frame rate. For angles, first take the short way round. `game-feel` writes the same formula with `k`, where `halfLife = 0.693 / k`.
 
 ## Grounding
 
@@ -78,6 +81,7 @@ export function damp(value, goal, halfLife, dt) {
 - **Looking:** eyes first, then head, then chest. Limit the angles.
 - **Holding:** the second hand follows the weapon by IK.
 - **Leaning** into turns and speed is cheap and adds a lot.
+- **Warping:** bend a clip slightly so that a jump, vault or strike lands on its target. Unreal calls it motion warping. Keep the change small.
 - Turn IK off smoothly during jumps, hits and falls.
 
 ## Physics
@@ -105,7 +109,7 @@ export function damp(value, goal, halfLife, dt) {
 | Suit or studio | For large amounts of matching motion |
 | Generated from text | Unreal's version is Experimental. Drafts only |
 
-All capture needs cleaning: feet, hands, jitter, loops. Then make it stronger. Raw human motion looks weak in a game, so speed up wind-ups and hold key poses.
+All capture needs cleaning: feet, hands, jitter, loops. Then make it stronger. Raw human motion looks weak in a game, so speed up the player's wind-ups and hold key poses.
 
 Different body sizes need [retargeting](https://dev.epicgames.com/documentation/en-us/unreal-engine/game-animation-sample-project-in-unreal-engine). Check hands on hips, two-handed weapons and foot height.
 
@@ -113,7 +117,7 @@ Different body sizes need [retargeting](https://dev.epicgames.com/documentation/
 
 - Update far ones less often. Unreal's [animation budget tool](https://dev.epicgames.com/documentation/en-us/unreal-engine/animation-budget-allocator-in-unreal-engine) keeps the total under a set time by importance.
 - Fewer bones, no IK and no cloth at a distance.
-- Large crowds: play motion from a texture on instanced meshes.
+- Large crowds: play motion from a texture on instanced meshes (vertex animation textures).
 - Offset start times and vary speed, or the crowd moves as one.
 - In Unreal, move work off the main thread. See Epic's [optimisation page](https://dev.epicgames.com/documentation/en-us/unreal-engine/animation-optimization-in-unreal-engine).
 
@@ -143,11 +147,11 @@ Do not tie the camera to head bones in first person. Offer reduced bobbing and s
 
 ## Done when
 
-- Every input visibly answers within about 0.1 s (default).
+- Something visible changes on the first frame after each input, and the new pose is clear within about 0.1 s (default).
 - Each attack reads from its outline alone.
 - No visible sliding in normal play at the game camera.
 - Walls, slopes and button mashing produce nothing broken.
-- The busiest scene stays in the animation budget.
+- The busiest scene stays in the animation budget. Default: 2 ms on the main thread.
 - Someone who has not seen it can tell the character's mood with the sound off.
 
 Related: `game-feel`, `game-input`, `game-effects`, `game-modeling`, `aaa-production`, `game-networking`.

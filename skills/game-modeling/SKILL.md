@@ -8,7 +8,7 @@ license: MIT
 
 Goal: every model reads at the distance it is seen from, matches its neighbours, and costs no more than it is worth.
 
-Works for both styles. Low-poly games use steps 1, 2, 5 and 7. High-end games use all of them. Pick the tier in `aaa-production` first.
+Works for both styles. If nobody chose a tier, assume stylised. Low-poly games use steps 1, 2, 4, 5, 7, 8 and 9, and skip the high-poly model and the bake. If all models share one small palette texture, ignore texel density. For realistic work, read `aaa-production` first and use every step.
 
 ## Write the asset brief
 
@@ -48,7 +48,7 @@ Texel density is how many texture pixels cover a metre. Keep it equal across a s
 | First person | 1024 px per metre |
 | Weapon in a first-person view | 12,000 to 17,000 px per metre |
 
-The first three are from [Dennis Nollen's prop breakdown](https://80.lv/articles/001agt-props-for-games-sculpting-retopology-lods/). The last is from [Andrew Stokaliuk's weapon breakdown](https://80.lv/articles/breakdown-how-to-make-a-weapon-look-realistic-and-eye-catching), who gives 120 to 170 px per centimetre for AAA shooters. A gun fills a third of the screen, so it is a different case. Both are one artist's practice.
+The first three are from [Dennis Nollen's prop breakdown](https://80.lv/articles/001agt-props-for-games-sculpting-retopology-lods/). The last is from [Andrew Stokaliuk's weapon breakdown](https://80.lv/articles/breakdown-how-to-make-a-weapon-look-realistic-and-eye-catching), who gives 120 to 170 px per centimetre for AAA shooters. A gun fills a third of the screen, so it is a different case. His rifle needed 12 texture sets, so this is costly. For a small game, start at a quarter to half of it (our default) and judge it on screen. Both are one artist's practice.
 
 Triangles, as defaults for tier B without Nanite:
 
@@ -64,11 +64,11 @@ Triangles are rarely the first limit today. Count materials, texture memory, ove
 
 ## LODs and Nanite
 
-- **Without virtual geometry:** Nollen removes about 25 to 30% of triangles at each step, for three or more steps. Switch by size on screen. Check the outline as it changes.
-- **Unreal with [Nanite](https://dev.epicgames.com/documentation/en-us/unreal-engine/nanite-virtualized-geometry-in-unreal-engine):** Epic advises turning it on wherever the platform supports it. It handles detail levels for you and accepts very dense meshes. You still pay for materials, instances and disk space, and it needs a fast drive.
+- **Without virtual geometry:** Nollen removes about 25 to 30% of triangles at each step, for three or more steps. That is gentle. Our default is to halve them each step, and go further for things seen only from far away. Switch by size on screen. Check the outline as it changes.
+- **Unreal with [Nanite](https://dev.epicgames.com/documentation/en-us/unreal-engine/nanite-virtualized-geometry-in-unreal-engine):** Epic advises turning it on wherever the platform supports it. It handles detail levels for you and accepts very dense meshes. You still pay for materials and instances, and it needs a fast drive. It does not support see-through materials, morph targets or VR, so glass and many faces need another path.
 - **Leaves and grass:** cut-out textures and bending vertices suit Nanite poorly. [Nanite Foliage](https://dev.epicgames.com/documentation/en-us/unreal-engine/nanite-foliage) is still Experimental.
 - **Godot** makes [LODs on import](https://docs.godotengine.org/en/stable/tutorials/3d/mesh_lod.html). Look at them before trusting them.
-- **Far away:** a flat picture of the object, or a merged mesh for a whole block.
+- **Far away:** a flat picture of the object (an impostor), or a merged mesh for a whole block (HLOD).
 
 ## Materials
 

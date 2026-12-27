@@ -36,12 +36,12 @@ When you do not know what to place, this answers it.
 ## Process
 
 1. **Map on paper.** Regions, borders, roads, water. Each region has its own colour, shape, sound and danger.
-2. **Grey world.** Real scale, real movement speed, landmarks as boxes. Walk it. Cut what bores you.
+2. **Grey world.** Real scale, real movement speed, landmarks as boxes, rough sun and main lights. Walk it. Cut what bores you.
 3. **Beautiful corner** in one region at final quality.
 4. **Rules** for what grows and gathers where.
 5. **Fill** with those rules.
 6. **Hand-dress** the places where players stop.
-7. **Light, fog, sound, weather.**
+7. **Final light**, fog, sound, weather.
 8. **Life**: movement, animals, people, reactions.
 9. **Walk every path again** with the frame rate showing.
 
@@ -49,7 +49,7 @@ When you do not know what to place, this answers it.
 
 - **Three sizes.** A few large shapes, some medium, many small. In clusters, with quiet space between.
 - **Three depths.** Something near, the place you play in, something far. Fog separates them.
-- **Landmarks** can be seen from far away, differ in outline, and stand where a decision is made. From any open spot the player should see at least one.
+- **Landmarks** can be seen from far away, differ in outline, and stand where a decision is made. From any open spot the player should see at least one, so make them taller than what blocks the view.
 - **Reveal.** Hide the view, then open it at a corner, a door or a hilltop.
 - **Lead** with light, paths, slopes, moving things and contrast. The way forward is usually lighter.
 - **Rest.** If everything is detailed, nothing is seen. Keep detail near goals and calm behind characters. `game-visuals`.
@@ -104,7 +104,7 @@ Whole levels made by rules are a different design problem. Prove that the result
 
 **Draw less.**
 
-- Combine far areas into one simple mesh. Godot calls this [visibility ranges](https://docs.godotengine.org/en/stable/tutorials/3d/visibility_ranges.html).
+- Combine far areas into one simple mesh (HLOD). Godot calls this [visibility ranges](https://docs.godotengine.org/en/stable/tutorials/3d/visibility_ranges.html).
 - Instance repeated objects.
 - Block long views on purpose: hills, bends, walls. It is good design and good performance.
 - Grass and leaves are usually the costliest thing. Limit distance and overlap.

@@ -41,7 +41,7 @@ Times are defaults.
 
 Large explosions move slowly. Speed gives away the scale. Delay the sound with distance.
 
-**Gun shot:** flash for one or two frames in a different shape each time, light, smoke that drifts on, ejected case, tracer on some shots, impact by surface: dust, sparks, splinters, water. The impact matters more than the flash, because that is where the player looks.
+**Gun shot:** flash for one or two frames in a different shape each time, light, smoke that drifts on, ejected case, tracer on some shots, impact by surface: dust, sparks, splinters, water. The impact matters more than the flash, because that is where the player looks. An automatic weapon flashes many times a second, so keep the flash small and offer a reduced-flash setting. See the limits in the main skill.
 
 **Rain:** the drops are the least of it. Wet, darker, shinier ground, ripples, splashes near the camera, drips from edges, sound on different surfaces, fog. Keep it off under roofs with a height map from above.
 
@@ -53,9 +53,9 @@ Large explosions move slowly. Speed gives away the scale. Delay the sound with d
 
 | Way | Good for |
 |---|---|
-| Image sheets baked from a simulation | Smoke, fire, explosions. Cheap and reliable. Default |
+| Image sheets baked from a simulation (flipbooks) | Smoke, fire, explosions. Cheap and reliable. Default |
 | Image sheets with motion vectors | The same with fewer frames |
-| Lit smoke from baked light directions | Smoke that fits changing light |
+| Lit smoke from baked light directions (six-way lighting) | Smoke that fits changing light |
 | Baked volumes | Close, slow, hero smoke. In Unreal, [Sparse Volume Textures](https://dev.epicgames.com/documentation/en-us/unreal-engine/experimental-features) are Experimental |
 | Live fluid simulation | One hero effect. Unreal marks its fluids [Beta](https://dev.epicgames.com/documentation/en-us/unreal-engine/beta-features) |
 
@@ -78,7 +78,7 @@ In Unreal this is [Chaos Destruction](https://dev.epicgames.com/documentation/en
 
 From Epic's [Niagara guide](https://dev.epicgames.com/documentation/en-us/unreal-engine/scalability-and-best-practices-for-niagara):
 
-- Every running system and emitter has a CPU cost, even when its particles are on the graphics card. Fewer systems beats fewer particles.
+- Every running system and emitter has a CPU cost, even when its particles are on the graphics card. Fewer systems is usually cheaper, though small ones are easier to skip when off screen.
 - Use the graphics card for many particles and the CPU for a few.
 - Pool short effects, set fixed bounds where they fit, and avoid warm-up.
 - Put shared limits in Effect Types.

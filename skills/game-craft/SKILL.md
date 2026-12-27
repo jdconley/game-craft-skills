@@ -41,7 +41,7 @@ Later layers cannot rescue earlier ones.
 9. Can everyone read it and play it? `game-ui-accessibility`
 10. Does it work with other people? `multiplayer-and-social`, then `game-networking` if it is real time
 
-AAA quality is an option, not a goal by itself. If the owner wants it, read `aaa-production` after step 1 and before making art. `game-modeling` covers 3D assets for any style.
+AAA quality is an option, not a goal by itself. If the owner wants it, read the engine section of `aaa-production` before you start, and the rest after step 1 and before making art. `game-modeling` covers 3D assets for any style.
 
 When strangers ask for another go, take it to players with `game-publishing`. Read its first two sections earlier, before you choose an engine or a way to earn, because some stores rule out some builds.
 
