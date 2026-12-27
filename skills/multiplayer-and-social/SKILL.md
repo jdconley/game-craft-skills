@@ -62,6 +62,8 @@ Based on the [Kind Games](https://lostgarden.com/2023/07/08/kind-games-designing
 
 ## Choose the network model early
 
+For shooters, RTS, MMOs or anything else in real time, use `game-networking` for the model, code, hosting and cost. This is the short version.
+
 | Game | Start with |
 |---|---|
 | Turns, words, cards, party | Authoritative server and plain messages |
@@ -69,6 +71,7 @@ Based on the [Kind Games](https://lostgarden.com/2023/07/08/kind-games-designing
 | Fighting or tight one-on-one | Rollback |
 | Many units, few inputs | Deterministic lockstep |
 | Races and time trials | Ghosts |
+| MMO or shared world | Server authority, areas of interest, zones |
 
 - **The server decides.** Clients send what they want to do, never what happened. Validate and rate-limit everything.
 - **Hide information on the server.** Never send another player's hand to a client.
@@ -105,4 +108,4 @@ Always handle: reconnecting mid-round, the host leaving, a player going idle, tw
 - [ ] No client can see or decide what it should not.
 - [ ] It has been played by people who had something to say to each other.
 
-Related: `first-session`, `game-balance`, `game-input`.
+Related: `game-networking`, `first-session`, `game-balance`, `game-input`.

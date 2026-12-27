@@ -20,6 +20,7 @@ Core skill:   the player gets better at ___ and can tell because ___
 Loop:         do ___ -> see ___ -> decide ___ -> again, about every ___ seconds
 Signature:    the ten seconds you would show in a trailer
 Ends when:    ___, and they want another go because ___
+Quality tier: stylised (default), or high-end in ___. See `aaa-production`
 Not doing:    ___
 ```
 
@@ -32,17 +33,19 @@ Later layers cannot rescue earlier ones.
 1. Is the bare toy pleasant? `finding-the-fun`
 2. Do the controls do what the player meant? `game-input`
 3. Can the player see what matters? `game-visuals`, `game-hud`, then `game-menus` in the same style
-4. Does every action answer back? `game-feel`, `game-effects`, `game-audio`
+4. Does every action answer back? `game-feel`, `game-animation`, `game-effects`, `game-audio`
 5. Is there a reason to go again? `core-loops`
 6. Does a stranger get it in a minute? `first-session`
-7. Does it keep growing? `skill-progression`, `level-design`
+7. Does it keep growing, and is the place worth being in? `skill-progression`, `level-design`, then `world-building`
 8. Are the choices fair and varied? `game-balance`
 9. Can everyone read it and play it? `game-ui-accessibility`
-10. Does it work with other people? `multiplayer-and-social`
+10. Does it work with other people? `multiplayer-and-social`, then `game-networking` if it is real time
+
+AAA quality is an option, not a goal by itself. If the owner wants it, read `aaa-production` after step 1 and before making art. `game-modeling` covers 3D assets for any style.
 
 When strangers ask for another go, take it to players with `game-publishing`. Read its first two sections earlier, before you choose an engine or a way to earn, because some stores rule out some builds.
 
-`playtesting` applies at every step. For a multiplayer game, move step 10 up to step 2, because it changes the architecture.
+`playtesting` applies at every step. For a multiplayer game, move step 10 up to step 2 and choose the network model there, because it changes the architecture.
 
 ## Review mode
 
@@ -71,6 +74,10 @@ If a finding goes against a deliberate choice in the design doc, say so. Name th
 | "There's too much on screen" | `game-hud`: audit and cut |
 | "It looks generic" or "like a web app" | `game-hud`: take the look from the world. Then `game-visuals` |
 | "The menus feel webby" or "like another game" | `game-menus`: rebuild them from the HUD's parts |
+| "It should look AAA" or "realistic" | `aaa-production` first, then the craft it points to |
+| "The characters look stiff" or "slide around" | `game-animation` |
+| "The world feels empty" | `world-building` |
+| "It lags", "I died behind a wall", "it desyncs" | `game-networking` |
 | "It gets samey" | `skill-progression`, `level-design` |
 | "It's a grind" | `core-loops` economy section |
 | "I had no idea I was winning" | `core-loops`: value that pays out later |

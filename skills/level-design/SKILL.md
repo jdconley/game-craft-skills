@@ -104,4 +104,4 @@ A level can be a wave, a puzzle, a hand of cards or a 30-second round. The metho
 
 [The Level Design Book](https://book.leveldesignbook.com/) is free and goes much deeper, mostly for 3D.
 
-Related: `skill-progression`, `game-visuals`, `playtesting`.
+Related: `skill-progression`, `game-visuals`, `world-building`, `playtesting`.
