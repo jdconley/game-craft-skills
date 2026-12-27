@@ -30,10 +30,10 @@ Read "Find the one-way doors" in the skill first. One portal can rule out the re
 | Portal | Way in | Terms | The catch | Checked |
 |---|---|---|---|---|
 | [Poki](https://developers.poki.com/guide/revenue-deal-types) | Hand-picked | 100% on your own players, 50% on theirs. Or a flat fee | 5 years of web exclusivity by default | Read |
-| [CrazyGames](https://docs.crazygames.com/) | Open, then a trial | Ad share, percentage not published. [50% more for 2 months](https://files.crazygames.com/documents/developer_terms_20250818.pdf) if no other browser site has it | No income in the trial. Pays out from 100 euros | Read |
+| [CrazyGames](https://docs.crazygames.com/) | Open, then a trial | Ad share, percentage not published. [50% more for 2 months](https://files.crazygames.com/documents/developer_terms_20250818.pdf) if you opt in, they host it, and no other browser site has it | No income in the trial. Pays out from 100 euros | Read |
 | [Coolmath Games](https://www.coolmathgames.com/submit-a-game) | Editors choose | Paid license, not exclusive | Thinking games only. No violence, ads or outside links, and no name entry | Read |
 | [GameDistribution](https://developer.gamedistribution.com/) | Account and review | 33% of net | Spreads the game to many sites, which exclusive portals will not like | Extract |
-| [GamePix](https://partners.gamepix.com/guidelines/submission) | Account and review | 50% of net (Extract) | Its "Allow Distribution" box also puts the game on other sites. Leave it off if another deal needs that | Read |
+| [GamePix](https://partners.gamepix.com/guidelines/submission) | Account and review | 50% of net (Extract) | Its "Allow Distribution" box also puts the game on other sites. Leaving it off still publishes on gamepix.com, so do not use GamePix at all under a web-exclusive deal | Read |
 | [Kongregate](https://docs.kongregate.com/docs/submission-checklist-1) | Approval and review | 70% of net, temporary | Reopened in 2026. Its ad tools are off until 2027 | Extract. Blocked |
 | [Yandex Games](https://yandex.com/dev/games/doc/en/) | Open, reviewed in [3 to 5 working days](https://yandex.com/dev/games/doc/en/concepts/requirements) | 50% reported | 100 MB unpacked. AI-made art is allowed, live AI is banned. Russian company, so check sanctions and payment routes with someone qualified | Read |
 | [Lagged](https://lagged.dev/) | Account | 50%, through Google AdSense | Needs an AdSense account (Extract) | Read |
@@ -84,7 +84,7 @@ The game is rebuilt in their tools and stays there. The rates below change on fi
 | [PhonePe Appstore](https://developer.phonepeappstore.com/) (India) | ID check, reviewed | No share on purchases (Extract) | Takes the Android build you already have. Was called Indus | Read |
 | [Epic mobile](https://store.epicgames.com/distribution) | Self-publishing announced for August 2026 | As on PC | We could not confirm that it opened | Weak. Blocked |
 
-Two rules in motion: Google now requires [verified developers](https://developer.android.com/developer-verification) for Android installs in Brazil, Indonesia, Singapore and Thailand, and says the rest of the world follows from 2027. Being off Google Play does not avoid it. US rules on linking to your own checkout are in court. Do not build a plan on a 0% fee.
+Two rules in motion: Since 30 September 2026 Google checks for [verified developers](https://developer.android.com/developer-verification) when people in Brazil, Indonesia, Singapore and Thailand install from participating stores. It says this will cover all apps worldwide in 2027. Being off Google Play will not avoid it. US rules on linking to your own checkout are in court. Do not build a plan on a 0% fee.
 
 ## Consoles and handhelds
 
@@ -93,7 +93,7 @@ Two rules in motion: Google now requires [verified developers](https://developer
 | [Switch and Switch 2](https://developer.nintendo.com/) | Open sign-up, then a second application | NDA | You buy the hardware. Check which console you are approved for before planning a port | Read |
 | [Xbox](https://www.xbox.com/en-US/developers/id) | Concept approval | NDA | Start certification 6 months ahead | Read |
 | [PlayStation](https://partners.playstation.net/) | Business application | NDA | Business papers and your own email domain (Extract). You keep the rights and pick the date | Extract |
-| [Playdate](https://help.play.date/developer/submit-to-catalog/) | People review it, in 1 to 3 weeks | 75% to you, less card fees | Test on a real one. If they say no, you can still sell it yourself | Read |
+| [Playdate](https://help.play.date/developer/submit-to-catalog/) | People review it, in 1 to 3 weeks | 75% to you, less card fees | No AI-made art, audio, music, text or dialog. AI help with code is fine. Test on a real one. If they say no, you can still sell it yourself | Read |
 | [Nex Playground](https://www.nex.inc/) | Contact. It has a motion kit for developers | By deal | Motion games | Weak |
 | [Evercade](https://evercade.co.uk/developer/) | Email | By deal | Homebrew and retro-style games. Parts of the page date from about 2021 | Read |
 

@@ -10,12 +10,12 @@ Goal: the right people can find the game, get what the page promised, and pay fo
 
 Publishing does not repair a game. If strangers do not ask for another go, go back to `finding-the-fun` and `playtesting`. A small public test is still useful before that, so long as it is called a test.
 
-**Store rules change every few months.** The facts here were checked on 25 and 26 December 2026. Open the linked page again before anyone pays, signs or announces a date.
+**Store rules change every few months.** The facts here were checked from 25 to 27 December 2026. Open the linked page again before anyone pays, signs or announces a date.
 
 ## What the agent may do
 
 - **Do:** research, prepare builds, run the checks, draft store text, capture screenshots, fill in the publishing sheet, list what is missing.
-- **Leave to the owner:** accounts, identity and tax forms, fees, contracts, content and age-rating declarations, the final price, and pressing Submit or Release. Prepare each one so it takes them a minute.
+- **Leave to the owner:** accounts, identity and tax forms, fees, contracts, content and age-rating declarations, the final price, messages to stores, event and exclusivity sign-ups, and pressing Submit, Post or Release. Prepare each one so it takes them a minute.
 - Never invent reviews, awards, player numbers or quotes. Never promise a feature that is not in the build.
 
 ## 1. Pick one home
@@ -46,8 +46,9 @@ Some choices close others. Write down which of these you are about to use, and g
 
 | Choice | What it closes |
 |---|---|
-| Poki's web exclusive deal | Every other web portal, plus Discord and YouTube Playables, for [5 years by default](https://developers.poki.com/guide/revenue-deal-types). Steam, mobile and consoles stay open |
+| Poki's web exclusive deal | Every other web portal, plus Discord and YouTube Playables, for [5 years by default](https://developers.poki.com/guide/revenue-deal-types). Steam, mobile and consoles stay open. The page does not mention other apps that run web games, such as Facebook, Reddit and Telegram, so ask. The signed agreement sets the real terms |
 | Putting the game on other web platforms first | Often Poki's revenue share. Games already live elsewhere may be [offered a one-time flat fee](https://developers.poki.com/guide/revenue-deal-types) with no exclusivity. The pages we read do not say whether a playable itch.io page counts, so ask before you put one up |
+| Publishing on CrazyGames at all | A web-exclusive deal elsewhere, for a while. The [contract](https://files.crazygames.com/documents/developer_terms_20250818.pdf) runs 1 year from full launch, then renews each year unless you give a month's written notice. They may keep a game that uses their SDK up for a year after it ends |
 | CrazyGames' optional exclusivity | Other browser game sites for 2 months from its full launch, in return for [50% more pay in those months](https://files.crazygames.com/documents/developer_terms_20250818.pdf). Steam and mobile stay open |
 | Joining a Steam Next Fest | Every later one. [One per game](https://partner.steamgames.com/doc/marketing/upcoming_events/nextfest) |
 | Releasing on Steam, Early Access included | Next Fest. It is for games [never released on Steam](https://partner.steamgames.com/doc/marketing/upcoming_events/nextfest), so a web version does not rule you out by itself |
@@ -72,7 +73,7 @@ Not ours:          fonts, music, sounds, plug-ins, and the license for each
 Log:               date | store | what was sent | answer | days waited | what we changed
 ```
 
-Fill in the AI line as you work. Steam asks about [AI-made content that players see or hear](https://partner.steamgames.com/doc/gettingstarted/contentsurvey), and about guardrails if the game generates content while running. Coding help is not what that question is about. If you made the art or the text, it is. Yandex Games [allows AI-made art but bans live AI](https://yandex.com/dev/games/doc/en/concepts/requirements). CrazyGames' contract does not mention AI. We did not find rules on it from Poki, YouTube or Google Play either, so ask them. Keep the tool's name and license terms for each such asset.
+Fill in the AI line as you work. Steam asks about [AI-made content that players see or hear](https://partner.steamgames.com/doc/gettingstarted/contentsurvey), and about guardrails if the game generates content while running. Coding help is not what that question is about. If you made the art or the text, it is. Yandex Games [allows AI-made art but bans live AI](https://yandex.com/dev/games/doc/en/concepts/requirements). Playdate's Catalog [takes no AI-made art, sound or text](https://help.play.date/developer/submit-to-catalog/). Google Play wants [a way to report bad output inside the app](https://support.google.com/googleplay/android-developer/answer/13985936) if the game generates content while running. CrazyGames' contract does not mention AI, and we found no rules from Poki or YouTube, so ask them. Keep the tool's name and license terms for each such asset.
 
 ## 4. Plan backward from the date
 
@@ -82,8 +83,8 @@ Example: a new Steam account on 25 December, at 47 days, is ready about 10 Febru
 
 | Step | Published time | Plan for |
 |---|---|---|
-| Steam account, bank and tax | Tax check [up to 30 days](https://partner.steamgames.com/doc/gettingstarted/onboarding). A [queue tracker](https://howtomarketagame.com/steamqueue/) showed [47 days for a new account](https://howtomarketagame.com/2026/11/19/3-new-steam-tools/) in November 2026. It does not say whether that includes the tax check | Start now, before the game is ready |
-| Steam store page, then build | Page: [3 to 5 business days](https://partner.steamgames.com/doc/store/releasing). Build: the same normally, but Valve said [up to 12](https://steamcommunity.com/groups/steamworks/announcements/detail/696528162820984746) in November 2026 and still reports [significant delays](https://store.steampowered.com/news/group/4145017/view/696530069632320391) | A month for each. Go back to a week each when the tracker or Valve shows the queue has cleared |
+| Steam account, bank and tax | Tax check [up to 30 days](https://partner.steamgames.com/doc/gettingstarted/onboarding). A [queue tracker](https://howtomarketagame.com/steamqueue/) of developers' own reports showed about 44 days for a new account on 26 December 2026, with 90% done in 60. It was [47 in November](https://howtomarketagame.com/2026/11/19/3-new-steam-tools/). It does not say whether that includes the tax check | Start now, before the game is ready |
+| Steam store page, then build | Page: [3 to 5 business days](https://partner.steamgames.com/doc/store/releasing). Build: the same normally, but Valve said [up to 12](https://steamcommunity.com/groups/steamworks/announcements/detail/696528162820984746) in November 2026 and still reports [significant delays](https://store.steampowered.com/news/group/4145017/view/696530069632320391). The tracker shows about 12 days for a page and 13 for a build, with 90% done in 14 and 21 | A month for each. Go back to a week each when the tracker or Valve shows the queue has cleared |
 | Steam minimums | [21 days after the fee](https://partner.steamgames.com/doc/gettingstarted/onboarding), and [2 weeks as Coming Soon](https://partner.steamgames.com/doc/store/coming_soon) | Months as Coming Soon, not weeks |
 | App Store review | [90% within 48 hours](https://developer.apple.com/distribute/app-review/) | A week |
 | App Store featuring | [2 weeks at least, up to 3 months](https://developer.apple.com/app-store/getting-featured/) ahead | 3 months |
@@ -95,7 +96,7 @@ Example: a new Steam account on 25 December, at 47 days, is ready about 10 Febru
 - The right-hand column is this repo's advice.
 - Announce a console date only [after passing certification](https://developer.microsoft.com/en-us/games/articles/2025/04/helping-indie-developers-succeed-on-xbox/).
 - Set the Steam date at least [60 days ahead](https://partner.steamgames.com/doc/marketing/visibility/personalcalendar) to be eligible for the full calendar page.
-- The February 2027 Next Fest is [cancelled](https://partner.steamgames.com/doc/marketing/upcoming_events/nextfest/feb_2027). The next is [14 to 21 June 2027](https://partner.steamgames.com/doc/marketing/upcoming_events/nextfest/june_2027), with registration closing on 25 April. Your store page must [already be public](https://partner.steamgames.com/doc/marketing/upcoming_events/nextfest) by then. Many guides still list February.
+- The February 2027 Next Fest is [cancelled](https://partner.steamgames.com/doc/marketing/upcoming_events/nextfest/feb_2027). The next is [14 to 21 June 2027](https://partner.steamgames.com/doc/marketing/upcoming_events/nextfest/june_2027), with registration closing on 25 April. Your store page must [already be public](https://partner.steamgames.com/doc/marketing/upcoming_events/nextfest) by then. Many guides still list February. Valve calls June [its goal](https://store.steampowered.com/news/group/4145017/view/696530069632320391), so check again.
 
 ## 5. Make the page keep its promise
 
@@ -169,7 +170,7 @@ Ask what they will do that you cannot: money, porting, console access, testing, 
 | Many visits, few wishlists | Trailer opens slowly, or the genre is unclear | Play first, plain first line |
 | Wishlists, few sales | Price, reviews, or they came from a giveaway | Read the negative reviews first |
 | Many refunds | Crashes, or the page promised another game | Compare page and build again |
-| Web players leave in a minute | Load time or menus | Aim for under 20 MB before play starts, then `first-session` |
+| Web players leave in a minute | Load time or menus | Aim for [under 20 MB](https://docs.crazygames.com/resources/basic-launch-metrics/), then `first-session` |
 | Rejected as "minimum functionality" | A website in a wrapper | Real touch, sound, haptics, offline play |
 | Works for you, fails review | Missing runtime or launch option | Clean machine test |
 | Stuck in the queue | The queue | Do not resubmit to jump it. Postpone, and do it more than two weeks before the date |

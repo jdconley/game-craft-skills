@@ -1,6 +1,8 @@
 # Submission checklists
 
-Checked 25 December 2026. Rules move, so open the linked page before you act on a number.
+Checked 25 to 27 December 2026. Rules move, so open the linked page before you act on a number.
+
+Steps that sign, pay, declare, submit, post, register or release belong to the owner. Prepare them and stop.
 
 ## Steam
 
@@ -21,7 +23,7 @@ Common reasons a build fails, from the [review guide](https://partner.steamgames
 - The executable was renamed but its data folder was not (Unity).
 - Placeholder achievements, or achievements that cannot be unlocked.
 - Pad support, languages or features on the page that are not in the build.
-- Adult content in the files that the survey does not mention, even if players cannot reach it.
+- Adult content in the files that the [content survey](https://partner.steamgames.com/doc/gettingstarted/contentsurvey) does not mention, even if players cannot reach it.
 
 Next Fest: register from the full game, not the demo. The demo goes in for review [3 weeks before, or 5 to be live for the press preview](https://partner.steamgames.com/doc/marketing/upcoming_events/nextfest). Those are the last days, not good ones. While the queue is slow, send it a month before the one you need.
 
@@ -51,7 +53,7 @@ Steam Deck "Verified" needs [every feature on a pad, matching button icons, 30 f
   - A privacy policy is linked in the store and in the app.
   - The words "for kids" are for the Kids category, which restricts ads, links and analytics.
 - [Page limits](https://developer.apple.com/app-store/product-page/): name 30 characters, subtitle 30, keywords 100 in total, up to 10 screenshots, up to 3 previews of 30 seconds.
-- [Screenshots](https://developer.apple.com/help/app-store-connect/reference/screenshot-specifications): a set for the largest iPhone, and one for the 13-inch iPad if it runs there. Smaller sizes are scaled for you.
+- [Screenshots](https://developer.apple.com/help/app-store-connect/reference/screenshot-specifications): a set for the largest iPhone, and one for the 13-inch iPad if it runs there. Smaller sizes are scaled for you. From April 2027, apps built with the iOS 27.1 SDK or later also need iPhone Duo screenshots.
 - Under $1 million a year, enroll in the [Small Business Program](https://developer.apple.com/app-store/small-business-program/) for 15%. It is not automatic.
 - [Pre-orders](https://developer.apple.com/app-store/pre-orders/) run 2 to 180 days for a new app, and the app must be approved first.
 
