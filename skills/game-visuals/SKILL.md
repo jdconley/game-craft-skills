@@ -83,4 +83,6 @@ Budgets: 16.7 ms per frame for 60 fps, 8.3 ms for 120, 33.3 ms for 30. Hold a st
 - [ ] Nothing important is shown by hue alone.
 - [ ] Frame time holds in the worst scene on the weakest device, or you have said it was not measured.
 
-Related: `game-hud`, `game-effects`, `game-ui-accessibility`, `level-design`.
+Realistic lighting, materials and camera image: [realistic rendering](references/realistic-rendering.md). Use it only if the project chose that tier in `aaa-production`.
+
+Related: `game-hud`, `game-effects`, `game-ui-accessibility`, `level-design`, `game-modeling`, `world-building`, `aaa-production`.

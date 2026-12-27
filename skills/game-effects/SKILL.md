@@ -103,4 +103,6 @@ Save the biggest effect for the rarest moment. Let the player skip it after the 
 - [ ] No allocation during play, and the frame budget holds.
 - [ ] The flash limiter works, and reduced motion still leaves clear feedback.
 
-Related: `game-feel`, `game-visuals`, `game-audio`.
+Realistic or cinematic effects, destruction, weather and wind: [high-end effects](references/high-end-effects.md). Use it only if the project chose that tier in `aaa-production`.
+
+Related: `game-feel`, `game-visuals`, `game-audio`, `game-animation`, `aaa-production`.

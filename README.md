@@ -1,8 +1,8 @@
 # Game Craft Skills
 
-Game design knowledge written for coding agents. Eighteen skills that help an agent build games that are fun, easy to get into and good to play again, not just games that run, and then get them to players.
+Game design knowledge written for coding agents. Twenty-three skills that help an agent build games that are fun, easy to get into and good to play again, not just games that run, and then get them to players.
 
-Each skill is a short working guide: what to do, in what order, sensible starting values, how to diagnose a problem, and how to tell when it is done. They work for web, iOS and Godot games, and most of the advice applies anywhere.
+Each skill is a short working guide: what to do, in what order, sensible starting values, how to diagnose a problem, and how to tell when it is done. They work for web, iOS and Godot games, and most of the advice applies anywhere. Small stylised games are the default. High-end production in Unreal or Unity, and real-time online games such as shooters, RTS and MMOs, are there when you ask for them.
 
 ## The skills
 
@@ -17,13 +17,18 @@ Each skill is a short working guide: what to do, in what order, sensible startin
 | [game-input](skills/game-input/SKILL.md) | Touch, keyboard, mouse, gamepad, forgiveness, latency |
 | [game-visuals](skills/game-visuals/SKILL.md) | Readability, art direction, lighting, frame rate |
 | [game-effects](skills/game-effects/SKILL.md) | Particles, impacts, telegraphs, shaders |
+| [game-animation](skills/game-animation/SKILL.md) | Characters that respond and look alive, from tweens to motion matching |
+| [game-modeling](skills/game-modeling/SKILL.md) | 3D models, textures, LODs, from low-poly to AAA |
 | [game-audio](skills/game-audio/SKILL.md) | Sound design, mixing, adaptive music, platform audio |
 | [level-design](skills/level-design/SKILL.md) | Levels, encounters, pacing, wayfinding |
+| [world-building](skills/world-building/SKILL.md) | Places, terrain, procedural placement, open worlds |
 | [game-balance](skills/game-balance/SKILL.md) | Numbers, counters, comebacks, bot simulation |
 | [game-hud](skills/game-hud/SKILL.md) | What is on screen during play: cutting it down, making it fit the world, phone to desktop |
 | [game-menus](skills/game-menus/SKILL.md) | Title screen, lobby, shop, pause and results that look like the game, not a web page |
 | [game-ui-accessibility](skills/game-ui-accessibility/SKILL.md) | Text, contrast, focus, settings, accessibility options |
-| [multiplayer-and-social](skills/multiplayer-and-social/SKILL.md) | Playing together, families, invites, netcode |
+| [multiplayer-and-social](skills/multiplayer-and-social/SKILL.md) | Playing together, families, invites, choosing sync or async |
+| [game-networking](skills/game-networking/SKILL.md) | Netcode for shooters, RTS, MMOs and more: models, code, hosting, cost |
+| [aaa-production](skills/aaa-production/SKILL.md) | The AAA option: quality tier, honest scope, engine, budgets |
 | [playtesting](skills/playtesting/SKILL.md) | Watching players, logging, deciding what to fix |
 | [game-publishing](skills/game-publishing/SKILL.md) | Where to sell it, store pages, review, launch dates, prices, publisher deals |
 
