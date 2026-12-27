@@ -40,6 +40,8 @@ Later layers cannot rescue earlier ones.
 9. Can everyone read it and play it? `game-ui-accessibility`
 10. Does it work with other people? `multiplayer-and-social`
 
+When strangers ask for another go, take it to players with `game-publishing`. Read its first two sections earlier, before you choose an engine or a way to earn, because some stores rule out some builds.
+
 `playtesting` applies at every step. For a multiplayer game, move step 10 up to step 2, because it changes the architecture.
 
 ## Review mode
@@ -73,6 +75,7 @@ If a finding goes against a deliberate choice in the design doc, say so. Name th
 | "It's a grind" | `core-loops` economy section |
 | "I had no idea I was winning" | `core-loops`: value that pays out later |
 | "Fun with friends, dead alone" | `multiplayer-and-social` |
+| "Where do I sell it?" or "Nobody is finding it" | `game-publishing`. If people find it and leave, `first-session` |
 
 ## How to work
 
