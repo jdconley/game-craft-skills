@@ -56,6 +56,8 @@ Glenn Fiedler's [guide to network models](https://mas-bandwidth.com/choosing-the
 - **Use UDP-style delivery for state that goes stale.** One lost packet on TCP [holds up everything behind it](https://gafferongames.com/post/udp_vs_tcp/).
 - **State beats events for anything that must be right.** Send "door is open", not only "door opened". A player who joins late never got the event.
 - **Keep the simulation free of rendering and engine objects.** Then you can run the server headless, run bots, and test on one machine. Albion Online's team credits [this split](https://unity.com/blog/albion-online-cross-platform-pvp-mmo-architecture) for its large battles.
+- **Check every message before using it**: type, range, size, and that numbers are finite. One broken packet must not stop the server for everyone.
+- **Let in only players with a ticket.** The login service gives a short-lived signed ticket, and the game server ignores traffic without one. Use a host or relay with flood protection.
 - **Version the protocol** and refuse a mismatch with a clear message.
 - **Buy the transport and the hosting.** Write only what makes your game different.
 
@@ -73,7 +75,9 @@ Doubling the crowd costs four times as much. That is why large games limit who s
 
 For scale, Fiedler puts well-known shooters at about [256 kbps to 2 Mbps per client](https://mas-bandwidth.com/the-best-thing-thats-ever-happened-for-multiplayer-games/). Default target for a new game: under 256 kbps down per player.
 
-Then cut, in this order: things out of view, update rate by distance, fields that did not change, precision. Fiedler's [compression walkthrough](https://gafferongames.com/post/snapshot_compression/) starts at 17 Mbps for 901 cubes and aims for 256 kbps.
+**Packet size is a second limit.** Keep each packet under about 1,200 bytes (default). The example above is 2,000 bytes per update, so it would be split, and [losing one piece loses the whole update](https://snapnet.dev/blog/netcode-architectures-part-3-snapshot-interpolation/). Send less, or split it into parts that stand alone.
+
+Then cut, in this order: things out of view, update rate by distance, fields that did not change, precision. Compare changes only with a state the client has confirmed. Fiedler's [compression walkthrough](https://gafferongames.com/post/snapshot_compression/) starts at 17 Mbps for 901 cubes and aims for 256 kbps.
 
 ## Build order
 
@@ -89,7 +93,7 @@ Steps 1 to 4 are a prototype. If the game is not fun at 100 ms, change the desig
 
 ## Stack and hosting
 
-Libraries, engine status, browser transports, hosts and prices are in [the stack reference](references/stack.md). It was checked in December 2026. Two hosting services closed or changed hands that year, so keep your server a plain container that you can move.
+Libraries, engine status, browser transports, hosts and prices are in [the stack reference](references/stack.md). It was checked in December 2026. Two hosting services closed or changed hands in 2026, so keep your server a plain container that you can move.
 
 ## Measure
 
@@ -106,9 +110,10 @@ Log these for every session and show them on a debug overlay:
 
 | Symptom | Suspect |
 |---|---|
+| One player is always late to everyone else | Old inputs queued on the server after a stall. Drop the backlog |
 | Your character snaps back | Client and server run different movement code or steps. Or inputs were lost. Send several recent inputs in each packet |
 | Others stutter | Smoothing delay too short for the jitter, or snapshots applied on arrival |
-| "I shot them and nothing happened" | No lag compensation, or the rewind uses the wrong time |
+| "I shot them and nothing happened" | No lag compensation, the rewind uses the wrong time, or its cap is shorter than smoothing plus ping |
 | "I died behind cover" | Rewind limit too high, or a slow server tick |
 | Fine with 10, dies at 60 | Everyone-sees-everyone cost. Filter by area |
 | Speed hacks | Server runs every input it receives. Limit inputs to real time |

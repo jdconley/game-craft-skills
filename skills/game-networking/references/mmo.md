@@ -3,7 +3,7 @@
 Read this part first.
 
 - A real-time MMO is the most expensive kind of game to run and to fill. You need content, live operations, support, moderation and a crowd at every hour.
-- "Thousands of players in one fight" is still a research topic. "Thousands of players in one world" is a solved one. They differ because the cost comes from who can see whom.
+- "Thousands of players in one fast action fight" is still a research topic. "Thousands of players in one world" is a solved one. They differ because the cost comes from who can see whom.
 - The realistic path is a small world that is already good with 20 people and that can grow.
 
 ## What shipped games do
@@ -11,7 +11,7 @@ Read this part first.
 | Game | Approach | Source |
 |---|---|---|
 | New World | Each world held 2,500 players, about 7,000 AI entities and hundreds of thousands of objects at 30 updates a second. Four entry servers in front of seven simulation servers. The map is a grid, and each server runs two squares that are not neighbours | [AWS](https://aws.amazon.com/blogs/gametech/the-unique-architecture-behind-amazon-games-seamless-mmo-new-world) |
-| Albion Online | Zones joined by gates. The simulation is separate from the engine. Began as one world for everyone, then opened a second for Asia in 2023, because distance could not be engineered away | [Unity](https://unity.com/blog/albion-online-cross-platform-pvp-mmo-architecture), [80 Level](https://80.lv/articles/how-albion-online-devs-built-a-sandbox-mmorpg-across-an-entire-decade) |
+| Albion Online | The simulation is separate from the engine. Began as one world for everyone, then added a server in Asia and one in Europe to cut latency | [Unity](https://unity.com/blog/albion-online-cross-platform-pvp-mmo-architecture), [80 Level](https://80.lv/articles/how-albion-online-devs-built-a-sandbox-mmorpg-across-an-entire-decade) |
 | EVE Online | When a battle overloads the server, game time slows for everyone there instead of breaking | [CCP, the original proposal](https://www.eveonline.com/news/view/introducing-time-dilation-tidi) |
 | Fortnite, for scale | 100 players and about 50,000 networked objects on one server | [Epic](https://dev.epicgames.com/documentation/en-us/unreal-engine/replication-graph-in-unreal-engine) |
 
@@ -36,7 +36,8 @@ This decides whether the game works. For each player, the server picks what to s
 2. Remove what they must not know: stealth, inventories, other groups' loot.
 3. Rank the rest: your target, your group, whoever is attacking you, then by distance.
 4. Fill a fixed number of bytes from the top. What does not fit gains rank for next time.
-5. Send far things less often. Send sleeping things only on change.
+5. Send far things less often. When a thing stops, keep sending it until the client confirms the final state, then stop. Otherwise one lost packet leaves it in the wrong place.
+6. Tell the client reliably when something leaves its view, or a ghost stays behind.
 
 ```js
 export class Grid {
@@ -86,7 +87,7 @@ export function pickUpdates(items, waiting, budget) {
 }
 ```
 
-The second function is Fiedler's [priority accumulator](https://gafferongames.com/post/state_synchronization/). Both were tested under Node: nothing in view waits forever, and the byte limit holds.
+The second function is Fiedler's [priority accumulator](https://gafferongames.com/post/state_synchronization/). Both were tested under Node. The byte limit holds, and nothing in view waits forever as long as every priority is above zero and every item fits the budget by itself. Call `near` only with positions the server has checked. A huge number makes it loop for ever.
 
 Use a slightly larger distance for removing things than for adding them, or they flicker at the edge.
 
@@ -103,9 +104,10 @@ Do not slow combat in secret. Tell players what is happening.
 
 ## Saving
 
-- Keep live state in memory. Write to the database in the background, and at once for things of value.
+- Keep live state in memory. Write position, health and the like in the background.
+- **Never save items or money that way.** An old background save can overwrite a finished trade. Change them only through a transaction.
 - **Trades, purchases and loot are single transactions.** Both sides change or neither does. Give each a unique id so that a retry cannot run twice. Duplicated items ruin economies.
-- Only one server owns a character at any time. Use a lease that expires, so a crash does not lock them out.
+- Only one server owns a character at any time. Use a lease that expires, so a crash does not lock them out. Number each lease, and have the database refuse writes with an older number. A server that froze and woke up may still think it is the owner.
 - On handover: freeze, save, transfer ownership, resume. Test by killing each server halfway through.
 - Keep an append-only log of every item and currency change. You will need it to undo exploits.
 - Practise restoring a backup.
@@ -122,7 +124,7 @@ Do not start one until the one before it passes.
 |---|---|
 | 1. One room | 2 to 10 people have fun at 100 ms |
 | 2. One zone | 200 bots, tick inside budget, bandwidth inside budget |
-| 3. It persists | Kill the server at any moment. Nothing is lost or doubled |
+| 3. It persists | Kill the server at any moment. Nothing of value is lost or doubled. Position may go back a few seconds |
 | 4. Two zones | Cross 10,000 times with bots. No loss, no duplicates |
 | 5. A crowd | Twice the cap in one spot. It degrades as designed |
 | 6. Real people | A scheduled weekend with everyone online together |
@@ -134,11 +136,11 @@ Bring testers in at set times. A world for 200 feels dead with six.
 
 See [stack](stack.md). In short, for a small team:
 
-- **SpacetimeDB** runs game logic inside the database and sends changes to clients. It suits building, trading and survival more than twitch shooting. Its maker's own MMO, BitCraft Online, [runs on it](https://spacetimedb.com/docs/intro/misconceptions/). It is young and one company controls it.
+- **SpacetimeDB** (being renamed Spacetime) runs game logic inside the database and sends changes to clients. It suits building, trading and survival more than twitch shooting. Its maker's own MMO, BitCraft Online, [runs on it](https://spacetimedb.com/docs/intro/misconceptions/). It is young and one company controls it.
 - **Your own server** in Rust, Go, C# or C++ with a simple client protocol gives full control. This is what most of the architecture above assumes.
-- **Unreal** dedicated servers fit zones of up to about 100 players. Epic does not document a ready way to join many servers into one seamless world, as far as we found.
+- **Unreal** dedicated servers fit zones of up to about 100 players (default, see Fortnite above). Epic does not document a ready way to join many servers into one seamless world, as far as we found.
 - **Photon, Unity and Colyseus** suit rooms and zones. You build the world around them.
 
 ## Research edge
 
-Glenn Fiedler has worked through [a million-player shooter](https://mas-bandwidth.com/creating-a-first-person-shooter-that-scales-to-millions-of-players/) on paper with test code. Simulating the players was affordable. Sending everyone's state to everyone was the limit. Plan around that limit.
+Glenn Fiedler has worked through [a million-player shooter](https://mas-bandwidth.com/creating-a-first-person-shooter-that-scales-to-millions-of-players/) on paper with test code. Simulating the players was affordable. Sending each player the state of thousands of others was the limit. Plan around that limit.

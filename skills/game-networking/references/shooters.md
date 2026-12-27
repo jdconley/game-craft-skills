@@ -6,7 +6,7 @@ Two families. Pick one before you prototype.
 |---|---|---|
 | Others on your screen | Real, slightly old | Guessed forward from old data |
 | Aim at | Exactly what you see. The server rewinds | Sometimes a little ahead |
-| Suits | Up to dozens of players, ranked play | Large maps, vehicles, 60 to 100 or more |
+| Suits | Up to dozens of players, ranked play | Large maps, vehicles, 60 to 100 or more. The ranges overlap |
 | Examples | Counter-Strike, Call of Duty, Valorant, Apex Legends | Fortnite, Halo, Battlefield, Unreal by default |
 | Weak at | Melee and body contact. Crowds | Exact hits. Related objects can arrive apart |
 
@@ -15,9 +15,18 @@ The split and examples follow [Fiedler](https://mas-bandwidth.com/choosing-the-r
 ## The four parts
 
 1. **Predict yourself.** Move at once, then correct from the server.
-2. **Smooth everyone else.** Draw them slightly in the past. Fiedler's rule is a buffer of about three times the gap between packets. That gives about [150 ms at 30 packets a second and 85 ms at 60](https://gafferongames.com/post/snapshot_interpolation/).
+2. **Smooth everyone else.** Draw them slightly in the past. Fiedler's rule is a buffer of about three times the gap between packets, plus time for jitter. He gets about [150 ms at 30 packets a second and 85 ms at 60](https://gafferongames.com/post/snapshot_interpolation/).
 3. **Rewind for hits.** The server puts targets back [where the shooter saw them](https://www.gabrielgambetta.com/lag-compensation.html), then tests the shot.
-4. **Cap the rewind.** Otherwise a very laggy player kills people long after they reached cover. Default cap: 200 ms.
+4. **Cap the rewind.** Otherwise a very laggy player kills people long after they reached cover.
+
+Work the cap out. It is the smoothing delay, plus the worst ping you support, plus a tick or two:
+
+| Snapshots a second | Smoothing | Ping | Cap |
+|---|---|---|---|
+| 60 | 85 ms | 100 ms | about 220 ms |
+| 30 | 150 ms | 100 ms | about 280 ms |
+
+Set it lower than that and honest shots miss, because the server looks at the wrong moment. Above it, a laggy player has to lead the target, which is the point of having a cap. A cheater can claim an old view time, so compare each claim with that player's measured ping.
 
 Working code: [prediction sample](prediction-sample.md).
 

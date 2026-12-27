@@ -1,19 +1,21 @@
 # Prediction, correction, smoothing and rewind: a small sample
 
-About 110 lines of plain JavaScript with no engine. It shows the four parts that a server-authoritative action game needs. Use it to learn the shape, or to check your own version. An engine or library with these built in is usually the better choice for a real game.
+About 130 lines of plain JavaScript with no engine. It shows the four parts that a server-authoritative action game needs. Use it to learn the shape, or to check your own version. An engine or library with these built in is usually the better choice for a real game.
 
-The code was run under Node with 100 ms round trip, jitter and 10% loss before it was added here.
+The code was run under Node with 100 ms round trip, jitter, 10% loss, two-second stalls and broken packets before it was added here.
 
 ```js
 export const DT = 1 / 60;
 const SPEED = 5;           // metres per second
 const RESEND = 10;         // recent inputs in every packet
 const MAX_CREDIT = 12;     // ticks of input a client may save up
-const MAX_REWIND = 12;     // ticks, 200 ms
+const MAX_QUEUE = 2;       // inputs that may wait. Older ones are dropped
+const MAX_REWIND = 14;     // ticks: 5 smoothing + 6 for 100 ms ping + 3 spare
 
 // Shared by client and server. Same code, same step, same result.
 export function step(state, input) {
-  let dx = Number(input.dx) || 0, dy = Number(input.dy) || 0;
+  let dx = Number.isFinite(input.dx) ? input.dx : 0;
+  let dy = Number.isFinite(input.dy) ? input.dy : 0;
   const length = Math.hypot(dx, dy);
   if (length > 1) { dx /= length; dy /= length; }
   return { x: state.x + dx * SPEED * DT, y: state.y + dy * SPEED * DT };
@@ -43,14 +45,16 @@ export class Server {
     this.players.set(id, { state: { x, y }, queue: [], newest: 0, ack: 0, credit: 0 });
   }
 
+  leave(id) { this.players.delete(id); }
+
   // Packets repeat recent inputs, so skip the ones already seen.
   receive(id, inputs) {
     const p = this.players.get(id);
     if (!p || !Array.isArray(inputs)) return;
     for (const input of inputs.slice(-RESEND)) {
-      if (!Number.isInteger(input.seq) || input.seq <= p.newest) continue;
+      if (!Number.isInteger(input?.seq) || input.seq <= p.newest) continue;
       p.newest = input.seq;
-      if (p.queue.length < 64) p.queue.push(input);
+      p.queue.push(input);
     }
   }
 
@@ -66,6 +70,8 @@ export class Server {
         p.ack = input.seq;
         p.credit--;
       }
+      // After a stall, drop the backlog. Kept, it would delay this player for good.
+      if (p.queue.length > MAX_QUEUE) p.queue.splice(0, p.queue.length - MAX_QUEUE);
       players[id] = { ...p.state, ack: p.ack };
     }
     const snapshot = { tick: this.tick, players };
@@ -98,6 +104,7 @@ export class Client {
   move(dx, dy) {
     const input = { seq: ++this.seq, dx, dy };
     this.pending.push(input);
+    if (this.pending.length > 300) this.pending.shift();   // the server has gone quiet
     this.me = step(this.me, input);
     return this.pending.slice(-RESEND);
   }
@@ -127,12 +134,16 @@ export class Client {
 ## Using it
 
 - `renderTick` is the newest server tick minus the smoothing delay. Advance it with your own clock, and nudge the speed by a percent or two to stay near the target. Do not jump it on each packet.
-- Send the shooter's `renderTick` with the shot. The server passes it to `rewind`, then runs its own ray against the position it gets back.
+- Put `fire`, the aim and `renderTick` inside the numbered input. Then a lost shot is resent with the others, and it is judged from where the shooter stood. The server passes `renderTick` to `rewind` and runs its own ray against the position it gets back. Play the sound once, not again on each replay.
+- Set `MAX_REWIND` from your own smoothing delay and ping. See [shooters](shooters.md).
+- Call `leave` when a player goes, and `join` with a new `Client` when they return. Input numbers start again.
 - Hide small corrections by easing the drawn character towards the true one. Keep the true one exact.
 - Real games also rewind the pose, so a crouched head is where the shooter saw it.
 - Smoothing fails when `view` returns `null`. Hold the last position for a moment, then fade the player out.
 
 ## What it leaves out
+
+After a long stall the server drops the old inputs, so the player sees one correction. That is better than being late for the rest of the match.
 
 When inputs are lost, the server runs the late ones in a burst, and other players see a small hop: up to 0.4 m in our test at 10% loss. Holding inputs on the server for a tick or two smooths that and adds the same delay.
 
