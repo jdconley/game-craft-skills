@@ -9,7 +9,8 @@ export const DT = 1 / 60;
 const SPEED = 5;           // metres per second
 const RESEND = 10;         // recent inputs in every packet
 const MAX_CREDIT = 12;     // ticks of input a client may save up
-const MAX_QUEUE = 2;       // inputs that may wait. Older ones are dropped
+const MAX_QUEUE = 2;       // inputs that may wait for long
+const MAX_LATE = 15;       // ticks a longer backlog may last before it is dropped
 const MAX_REWIND = 14;     // ticks: 5 smoothing + 6 for 100 ms ping + 3 spare
 
 // Shared by client and server. Same code, same step, same result.
@@ -42,7 +43,7 @@ export class Server {
   history = [];
 
   join(id, x = 0, y = 0) {
-    this.players.set(id, { state: { x, y }, queue: [], newest: 0, ack: 0, credit: 0 });
+    this.players.set(id, { state: { x, y }, queue: [], newest: 0, ack: 0, credit: 0, late: 0 });
   }
 
   leave(id) { this.players.delete(id); }
@@ -54,7 +55,7 @@ export class Server {
     for (const input of inputs.slice(-RESEND)) {
       if (!Number.isInteger(input?.seq) || input.seq <= p.newest) continue;
       p.newest = input.seq;
-      p.queue.push(input);
+      if (p.queue.length < 64) p.queue.push(input);
     }
   }
 
@@ -70,8 +71,9 @@ export class Server {
         p.ack = input.seq;
         p.credit--;
       }
-      // After a stall, drop the backlog. Kept, it would delay this player for good.
-      if (p.queue.length > MAX_QUEUE) p.queue.splice(0, p.queue.length - MAX_QUEUE);
+      // A backlog that lasts would delay this player for good, so drop it.
+      p.late = p.queue.length > MAX_QUEUE ? p.late + 1 : 0;
+      if (p.late > MAX_LATE) { p.queue.splice(0, p.queue.length - MAX_QUEUE); p.late = 0; }
       players[id] = { ...p.state, ack: p.ack };
     }
     const snapshot = { tick: this.tick, players };
@@ -136,14 +138,14 @@ export class Client {
 - `renderTick` is the newest server tick minus the smoothing delay. Advance it with your own clock, and nudge the speed by a percent or two to stay near the target. Do not jump it on each packet.
 - Put `fire`, the aim and `renderTick` inside the numbered input. Then a lost shot is resent with the others, and it is judged from where the shooter stood. The server passes `renderTick` to `rewind` and runs its own ray against the position it gets back. Play the sound once, not again on each replay.
 - Set `MAX_REWIND` from your own smoothing delay and ping. See [shooters](shooters.md).
-- Call `leave` when a player goes, and `join` with a new `Client` when they return. Input numbers start again.
+- Call `leave` when a player goes, and `join` with a new `Client` when they return. Input numbers start again. Tie `receive` to the new connection, so that a late packet from the old one is not counted.
 - Hide small corrections by easing the drawn character towards the true one. Keep the true one exact.
 - Real games also rewind the pose, so a crouched head is where the shooter saw it.
 - Smoothing fails when `view` returns `null`. Hold the last position for a moment, then fade the player out.
 
 ## What it leaves out
 
-After a long stall the server drops the old inputs, so the player sees one correction. That is better than being late for the rest of the match.
+After a long stall the server drops the old inputs, so the player sees one correction. That is better than being late for the rest of the match. After a pause of its own, the server should run the ticks it missed. If it skips them, every player jumps.
 
 When inputs are lost, the server runs the late ones in a burst, and other players see a small hop: up to 0.4 m in our test at 10% loss. Holding inputs on the server for a tick or two smooths that and adds the same delay.
 

@@ -108,8 +108,8 @@ export class Lockstep {
 }
 ```
 
-- `runTurn(state, orders)` applies every player's orders in the order given, then moves the world by one turn. It must check each order: does the unit exist, and does this player own it? Ignore a bad one in the same way on every machine.
-- It needs **reliable** delivery both ways. One lost turn stops that player for good. Use your library's reliable channel.
+- `runTurn(state, orders)` applies every player's orders in the order given, then moves the world by one turn. An order can be anything, even `null`, so it must check each one: is the shape right, does the unit exist, does this player own it? Ignore a bad one in the same way on every machine. Limit packet size at the relay.
+- It needs **reliable, ordered** delivery both ways, with no packet handled twice. One lost turn stops that player for good. Use your library's reliable ordered channel. After a reconnect, do not resend orders the relay already has.
 - Send checksums to the relay and compare them there.
 - If two or three turns are waiting, run them quickly to catch up.
 
