@@ -36,7 +36,8 @@ static inline int clock_advance(Clock *c, uint64_t ns) {
 static inline float clock_blend(const Clock *c) { return (float)c->left / (float)SECOND; }
 
 // Input. A quick tap between two ticks still counts.
-enum { LEFT = 1, RIGHT = 2, UP = 4, DOWN = 8, FIRE = 16, SECOND_KEY = 8 };   // shift for a second key
+enum { LEFT = 1, RIGHT = 2, UP = 4, DOWN = 8, FIRE = 16 };     // room for 8 buttons, up to 128
+enum { SECOND_KEY = 8, BUTTONS = (1 << SECOND_KEY) - 1 };      // shift by this for a second key
 typedef struct { uint32_t held, pressed; } Input;
 
 static inline void input_set(Input *in, uint32_t button, bool down) {
@@ -44,7 +45,8 @@ static inline void input_set(Input *in, uint32_t button, bool down) {
     if (down) in->held |= button; else in->held &= ~button;
 }
 static inline Input input_take(Input *in) {
-    Input now = { (in->held | in->held >> SECOND_KEY) & 31, (in->pressed | in->pressed >> SECOND_KEY) & 31 };
+    Input now = { (in->held | in->held >> SECOND_KEY) & BUTTONS,
+                  (in->pressed | in->pressed >> SECOND_KEY) & BUTTONS };
     in->pressed = 0;
     return now;
 }
@@ -154,9 +156,9 @@ static inline int world_quads(const World *before, const World *now, float t, Qu
         const Thing *b = &now->things[i], *a = &before->things[i];
         if (b->kind == NOBODY) continue;
         if (a->gen != b->gen || a->kind == NOBODY) a = b;     // new this tick, nothing to blend
-        out[n++] = (Quad){ ((float)a->x + (float)(b->x - a->x) * t) / ONE,
-                           ((float)a->y + (float)(b->y - a->y) * t) / ONE,
-                           (float)b->size / ONE, b->kind };
+        out[n++] = (Quad){ ((float)a->x + (float)(b->x - a->x) * t) / (float)ONE,
+                           ((float)a->y + (float)(b->y - a->y) * t) / (float)ONE,
+                           (float)b->size / (float)ONE, b->kind };
     }
     return n;
 }
@@ -252,11 +254,11 @@ int main(int argc, char **argv) {
 }
 ```
 
-On phones and the web the system owns the loop. There, use SDL's [main callbacks](https://wiki.libsdl.org/SDL3/README-main-functions) instead of `for`.
+On iOS and the web the system owns the loop. There, use SDL's [main callbacks](https://wiki.libsdl.org/SDL3/README-main-functions) instead of `for`.
 
 ## The check
 
-Run it on every change, on every platform and compiler you ship. The numbers in the table came from our run. It fails if one differs. When you change the rules on purpose, copy in the new numbers.
+Run it on every change, on every platform and compiler you ship. The numbers in the table came from our run. It fails if one differs. When you change the rules or the state on purpose, copy in the new numbers.
 
 ```c
 // replay.c    cc replay.c -o replay && ./replay
@@ -354,7 +356,7 @@ export function run({ tick, quads, draw, keys }) {
   const down = new Map(), pressed = new Set();       // by key, so two keys can share a button
   addEventListener("keydown", (e) => {
     const name = keys[e.code];
-    if (!name || e.ctrlKey || e.metaKey || e.altKey) return;            // leave shortcuts alone
+    if (!name || e.ctrlKey || e.metaKey || e.altKey) return;            // shortcuts. So do not map these
     if (e.target.closest?.("input, textarea, select, [contenteditable]")) return;       // and typing
     e.preventDefault();
     if (!down.has(e.code)) pressed.add(name);
@@ -386,15 +388,15 @@ The page, with one moving box:
 <!-- index.html    serve the folder, for example: python3 -m http.server -->
 <!doctype html>
 <meta name="viewport" content="width=device-width">
-<style>body { margin: 0; background: #000 } canvas { display: block; width: 100%; aspect-ratio: 16 / 9 }</style>
+<style>body { margin: 0; background: #000 } canvas { display: block; margin: auto; width: min(100vw, 100vh * 16 / 9); aspect-ratio: 16 / 9 }</style>
 <canvas></canvas>
 <script type="module">
   import { createRenderer, run } from "./host.js";
   const canvas = document.querySelector("canvas"), draw = createRenderer(canvas, 640, 360);
-  new ResizeObserver(() => {                         // real pixels, so it is sharp on any screen
-    canvas.width = Math.round(canvas.clientWidth * devicePixelRatio);
-    canvas.height = Math.round(canvas.clientHeight * devicePixelRatio);
-  }).observe(canvas);
+  const fit = () => {                                // real pixels, so it is sharp on any screen
+    const w = Math.round(canvas.clientWidth * devicePixelRatio), h = Math.round(canvas.clientHeight * devicePixelRatio);
+    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+  };
   let x = 320, before = x;
   run({
     keys: { ArrowLeft: "left", KeyA: "left", ArrowRight: "right", KeyD: "right" },
@@ -404,7 +406,7 @@ The page, with one moving box:
       x = Math.min(Math.max(x + (go("right") - go("left")) * 3, 0), 640);
     },
     quads: (t) => [before + (x - before) * t, 320, 16, 1],
-    draw,
+    draw(boxes) { fit(); draw(boxes); },            // resize just before drawing, or it flickers
   });
 </script>
 ```
