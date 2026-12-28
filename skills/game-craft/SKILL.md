@@ -21,6 +21,7 @@ Loop:         do ___ -> see ___ -> decide ___ -> again, about every ___ seconds
 Signature:    the ten seconds you would show in a trailer
 Ends when:    ___, and they want another go because ___
 Quality tier: stylised (default), or high-end in ___. See `aaa-production`
+Engine:       ___, or none. See `custom-engine`
 Not doing:    ___
 ```
 
@@ -42,6 +43,8 @@ Later layers cannot rescue earlier ones.
 10. Does it work with other people? `multiplayer-and-social`, then `game-networking` if it is real time
 
 AAA quality is an option, not a goal by itself. If the owner wants it, read the engine section of `aaa-production` before you start, and the rest after step 1 and before making art. `game-modeling` covers 3D assets for any style.
+
+No engine is an option too. If the owner wants to build raw, or the core idea is something engines do badly, read `custom-engine` before you write any code.
 
 When strangers ask for another go, take it to players with `game-publishing`. Read its first two sections earlier, before you choose an engine or a way to earn, because some stores rule out some builds.
 
@@ -75,6 +78,7 @@ If a finding goes against a deliberate choice in the design doc, say so. Name th
 | "It looks generic" or "like a web app" | `game-hud`: take the look from the world. Then `game-visuals` |
 | "The menus feel webby" or "like another game" | `game-menus`: rebuild them from the HUD's parts |
 | "It should look AAA" or "realistic" | `aaa-production` first, then the craft it points to |
+| "No engine", "from scratch", "my own engine" | `custom-engine`, then the rest as usual |
 | "The characters look stiff" or "slide around" | `game-animation` |
 | "The world feels empty" | `world-building` |
 | "It lags", "I died behind a wall", "it desyncs" | `game-networking` |

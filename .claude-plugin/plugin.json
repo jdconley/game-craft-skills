@@ -1,7 +1,7 @@
 {
   "name": "game-craft",
-  "version": "0.5.0",
-  "description": "Game design skills for coding agents: fun, loops, first session, skill progression, feel, input, visuals, effects, animation, modeling, world building, sound, levels, HUD, menus, accessibility, multiplayer, networking, AAA production, playtesting and publishing.",
+  "version": "0.6.0",
+  "description": "Game design skills for coding agents: fun, loops, first session, skill progression, feel, input, visuals, effects, animation, modeling, world building, sound, levels, HUD, menus, accessibility, multiplayer, networking, AAA production, custom engines, playtesting and publishing.",
   "author": {
     "name": "JD Conley"
   },
@@ -12,7 +12,8 @@
     "gamedev",
     "skills",
     "netcode",
-    "multiplayer"
+    "multiplayer",
+    "game-engine"
   ],
   "homepage": "https://github.com/jdconley/game-craft-skills",
   "repository": "https://github.com/jdconley/game-craft-skills"

@@ -19,6 +19,7 @@ Checked 25 to 27 December 2026. This page goes out of date faster than the rest.
 | **[Colyseus](https://docs.colyseus.io/)** | Rooms with state sync, Node.js | Browser and casual | Prediction is up to you |
 | **[SpacetimeDB](https://spacetimedb.com/docs/intro/misconceptions/)** | Logic inside a database | Persistent worlds | Uses WebSocket. See [MMO](mmo.md) |
 | **[Nakama](https://heroiclabs.com/docs/nakama/concepts/multiplayer/)** | Accounts, parties, matches, chat | The services around a game | Can also run simple server-side matches |
+| **Your own engine** | Any. You control the state | Lockstep, rollback, dedicated servers without graphics | Take a transport from the list below. Never write encryption yourself. `custom-engine` |
 
 Unreal 6 will drop the Actor framework that built-in replication belongs to. See `aaa-production` before you start a project that will take years.
 
