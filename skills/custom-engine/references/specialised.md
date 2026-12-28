@@ -5,9 +5,9 @@ The reason to do this at all. Find what your game does more of than any other, a
 ## Method
 
 1. Name the main job as a number: "200,000 items moving on belts, 60 times a second".
-2. Work out the time for each: 16.7 ms divided by 200,000 is 83 billionths of a second. One trip to main memory costs about that much. So you cannot visit each item at a random place in memory.
+2. Work out the time for each: 16.7 ms divided by 200,000 is 83 billionths of a second. One trip to main memory costs roughly that much (our rule of thumb). So you cannot visit each item at a random place in memory.
 3. Ask what can be **skipped**. What does not change? What can be worked out later? What can be handled as a group?
-4. Lay out memory in the order you use it. See Robert Nystrom's chapter on [data locality](https://gameprogrammingpatterns.com/data-locality.html). In his test the same work was fifty times slower with bad layout.
+4. Lay out memory in the order you use it. See Robert Nystrom's chapter on [data locality](https://gameprogrammingpatterns.com/data-locality.html). In that test the same work was fifty times slower with bad layout.
 5. Then use several processor cores, on data that does not overlap.
 6. Then think about the graphics card.
 7. Write the test that proves the number, and keep it running for ever.

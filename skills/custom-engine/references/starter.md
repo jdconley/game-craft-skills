@@ -1,15 +1,19 @@
 # Starter: a game with no engine
 
-Three small files in C, and one for the browser. Together they are the parts every game needs: time, input, objects, drawing and a way to prove that nothing broke. Copy the shape into any language.
+A small complete game in C, in three files. They are the parts every game needs: time, input, objects, drawing and a way to prove that nothing broke. Copy the shape into any language. For the browser there is a loop and a renderer, with a moving box as an example. You bring the game.
 
-Tested before it was added here. The C code was compiled with GCC and Clang with warnings as errors, and tested with memory checks on. It ran in a real SDL3 window on a virtual Linux screen, and its replays matched across both compilers. The browser file ran in Chromium. It has not been run on a phone, a console, Windows or a Mac.
+Tested before it was added here. The C code was compiled with GCC and Clang with warnings as errors, and tested with memory checks on. It ran in a real SDL3 window on a virtual Linux screen, and its replays matched across both compilers. The browser files ran in Chromium. It has not been run on a phone, a console, Windows or a Mac.
 
 ## The core
 
 No window, graphics or clock in here. The whole game state is one plain block with no pointers in it. That one choice gives you saving, replays, undo, rollback and lockstep almost for free.
 
+Everything that affects play is a whole number, because decimals can differ between compilers and processors. Before you add `sin`, `sqrt` or a physics library to the core, read the determinism rules in `game-networking`, `references/rts.md`. If you will never need the same result on two machines, floats are fine.
+
 ```c
-// core.h
+// core.h    C11 or C++20
+#pragma once
+#include <assert.h>
 #include <stdbool.h>
 #include <stdint.h>
 #include <string.h>
@@ -32,7 +36,7 @@ static inline int clock_advance(Clock *c, uint64_t ns) {
 static inline float clock_blend(const Clock *c) { return (float)c->left / (float)SECOND; }
 
 // Input. A quick tap between two ticks still counts.
-enum { LEFT = 1, RIGHT = 2, UP = 4, DOWN = 8, FIRE = 16 };
+enum { LEFT = 1, RIGHT = 2, UP = 4, DOWN = 8, FIRE = 16, SECOND_KEY = 8 };   // shift for a second key
 typedef struct { uint32_t held, pressed; } Input;
 
 static inline void input_set(Input *in, uint32_t button, bool down) {
@@ -40,7 +44,7 @@ static inline void input_set(Input *in, uint32_t button, bool down) {
     if (down) in->held |= button; else in->held &= ~button;
 }
 static inline Input input_take(Input *in) {
-    Input now = *in;
+    Input now = { (in->held | in->held >> SECOND_KEY) & 31, (in->pressed | in->pressed >> SECOND_KEY) & 31 };
     in->pressed = 0;
     return now;
 }
@@ -73,7 +77,7 @@ static inline Handle spawn(World *w, uint32_t kind, int32_t x, int32_t y, int32_
     return (Handle){ i, gen };
 }
 
-static inline void kill(World *w, Handle h) {
+static inline void destroy(World *w, Handle h) {
     Thing *t = get(w, h);
     if (!t) return;
     t->kind = NOBODY;
@@ -83,7 +87,7 @@ static inline void kill(World *w, Handle h) {
 
 static inline uint32_t roll(World *w, uint32_t below) {
     w->seed = w->seed * 1664525u + 1013904223u;
-    return (w->seed >> 16) % below;
+    return (uint32_t)((uint64_t)w->seed * below >> 32);
 }
 
 static inline void world_start(World *w, uint32_t seed) {
@@ -102,8 +106,9 @@ static inline void world_tick(World *w, Input in) {
     w->tick++;
     Thing *me = get(w, w->player);
     if (me) {
-        me->vx = (!!(in.held & RIGHT) - !!(in.held & LEFT)) * 3 * ONE;
-        me->vy = (!!(in.held & DOWN) - !!(in.held & UP)) * 3 * ONE;
+        uint32_t go = in.held | in.pressed;
+        me->vx = (!!(go & RIGHT) - !!(go & LEFT)) * 3 * ONE;
+        me->vy = (!!(go & DOWN) - !!(go & UP)) * 3 * ONE;
         if (in.pressed & FIRE) {
             Thing *shot = get(w, spawn(w, SHOT, me->x, me->y - me->size, 4 * ONE));
             if (shot) shot->vy = -8 * ONE;
@@ -125,15 +130,15 @@ static inline void world_tick(World *w, Input in) {
             if (t->y < 0) t->y = 0;
             if (t->y > HEIGHT) t->y = HEIGHT;
         } else if (t->y < -t->size || t->y > HEIGHT + t->size) {
-            kill(w, (Handle){ i, t->gen });
+            destroy(w, (Handle){ i, t->gen });
         }
     }
     for (uint32_t i = 0; i < w->used; i++) {      // simple pairs. Replace when you measure it slow
         if (w->things[i].kind != SHOT) continue;
         for (uint32_t j = 0; j < w->used; j++) {
             if (w->things[j].kind != ENEMY || !touching(&w->things[i], &w->things[j])) continue;
-            kill(w, (Handle){ i, w->things[i].gen });
-            kill(w, (Handle){ j, w->things[j].gen });
+            destroy(w, (Handle){ i, w->things[i].gen });
+            destroy(w, (Handle){ j, w->things[j].gen });
             w->score++;
             break;
         }
@@ -157,7 +162,8 @@ static inline int world_quads(const World *before, const World *now, float t, Qu
 }
 
 // One number for the whole state. If two machines disagree, their games differ.
-_Static_assert(sizeof(World) % 4 == 0 && sizeof(Thing) == 32, "no gaps in the state");
+enum { THING_FIELDS = 8 };                        // count again when you add a field. Use 4-byte fields
+static_assert(sizeof(Thing) == THING_FIELDS * 4, "update THING_FIELDS, or a gap crept in");
 static inline uint32_t world_hash(const World *w) {
     uint32_t hash = 2166136261u, word;
     for (size_t i = 0; i < sizeof *w; i += 4) {
@@ -180,10 +186,14 @@ Everything that touches the machine. SDL3 gives you a window, input, sound and d
 
 static uint32_t button(SDL_Scancode key) {
     switch (key) {
-    case SDL_SCANCODE_LEFT:  case SDL_SCANCODE_A: return LEFT;
-    case SDL_SCANCODE_RIGHT: case SDL_SCANCODE_D: return RIGHT;
-    case SDL_SCANCODE_UP:    case SDL_SCANCODE_W: return UP;
-    case SDL_SCANCODE_DOWN:  case SDL_SCANCODE_S: return DOWN;
+    case SDL_SCANCODE_LEFT:  return LEFT;
+    case SDL_SCANCODE_A:     return LEFT << SECOND_KEY;
+    case SDL_SCANCODE_RIGHT: return RIGHT;
+    case SDL_SCANCODE_D:     return RIGHT << SECOND_KEY;
+    case SDL_SCANCODE_UP:    return UP;
+    case SDL_SCANCODE_W:     return UP << SECOND_KEY;
+    case SDL_SCANCODE_DOWN:  return DOWN;
+    case SDL_SCANCODE_S:     return DOWN << SECOND_KEY;
     case SDL_SCANCODE_SPACE: return FIRE;
     default: return 0;
     }
@@ -242,9 +252,11 @@ int main(int argc, char **argv) {
 }
 ```
 
+On phones and the web the system owns the loop. There, use SDL's [main callbacks](https://wiki.libsdl.org/SDL3/README-main-functions) instead of `for`.
+
 ## The check
 
-Run it on every change, on every platform and compiler you ship. The same input must give the same number everywhere.
+Run it on every change, on every platform and compiler you ship. The numbers in the table came from our run. It fails if one differs. When you change the rules on purpose, copy in the new numbers.
 
 ```c
 // replay.c    cc replay.c -o replay && ./replay
@@ -265,21 +277,25 @@ static uint32_t play(uint32_t seed, int ticks, uint32_t *score) {
     return world_hash(&w);
 }
 
+static const uint32_t expected[5] = { 0xf305c1b6, 0x88068106, 0x6514e28e, 0x1ffd7106, 0x33c542a3 };
+
 int main(void) {
+    int bad = 0;
     for (uint32_t seed = 1; seed <= 5; seed++) {
         uint32_t a, b, one = play(seed, 36000, &a), two = play(seed, 36000, &b);
-        printf("seed %u  score %u  hash %08x  %s\n", seed, a, one, one == two ? "same" : "DIFFERENT");
-        if (one != two || a != b) return 1;
+        const char *result = one != two || a != b ? "CHANGES BETWEEN RUNS" : one != expected[seed - 1] ? "NOT AS EXPECTED" : "ok";
+        printf("seed %u  score %u  hash 0x%08x  %s\n", seed, a, one, result);
+        bad += *result != 'o';
     }
-    return 0;
+    return bad != 0;
 }
 ```
 
-In a real game, save the seed and one `Input` per tick to a file while people play. That file is your bug report, your replay and your performance test.
+In a real game, save the seed and one `Input` per tick to a file while people play. That file is your bug report, your replay and your performance test. It only plays back on the same rules, so store the build version in it.
 
 ## In a browser
 
-The same idea with no library. WebGL2 draws every box in one call. `tick(input)` runs the game and `quads(blend)` returns `[x, y, size, colour]` for each thing, as one flat list of numbers with the colour as an index from 0 to 3.
+The same loop with no library. Bring the game in one of two ways: write the core in JavaScript, or compile the C core to WebAssembly. WebGL2 draws every box in one call. `tick(input)` runs the game and `quads(blend)` returns `[x, y, size, colour]` for each thing, as one flat list of numbers with the colour as an index from 0 to 3.
 
 ```js
 // host.js
@@ -322,33 +338,40 @@ export function createRenderer(canvas, width, height) {
   gl.vertexAttribPointer(0, 4, gl.FLOAT, false, 0, 0);
   gl.vertexAttribDivisor(0, 1);                    // one entry per box, not per corner
   gl.clearColor(0.06, 0.07, 0.11, 1);
+  let data = new Float32Array(4096);
 
   return (boxes) => {
     gl.viewport(0, 0, canvas.width, canvas.height);
     gl.clear(gl.COLOR_BUFFER_BIT);
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(boxes), gl.STREAM_DRAW);
+    if (boxes.length > data.length) data = new Float32Array(boxes.length * 2);
+    data.set(boxes);
+    gl.bufferData(gl.ARRAY_BUFFER, data, gl.STREAM_DRAW, 0, boxes.length);
     gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, boxes.length / 4);
   };
 }
 
 export function run({ tick, quads, draw, keys }) {
-  const held = new Set(), pressed = new Set();
+  const down = new Map(), pressed = new Set();       // by key, so two keys can share a button
   addEventListener("keydown", (e) => {
     const name = keys[e.code];
-    if (!name) return;
+    if (!name || e.ctrlKey || e.metaKey || e.altKey) return;            // leave shortcuts alone
+    if (e.target.closest?.("input, textarea, select, [contenteditable]")) return;       // and typing
     e.preventDefault();
-    if (!held.has(name)) pressed.add(name);
-    held.add(name);
+    if (!down.has(e.code)) pressed.add(name);
+    down.set(e.code, name);
   });
-  addEventListener("keyup", (e) => held.delete(keys[e.code]));
-  addEventListener("blur", () => held.clear());
+  addEventListener("keyup", (e) => {
+    if (e.key === "Meta") down.clear();              // a Mac hides other key-ups while Cmd is held
+    down.delete(e.code);
+  });
+  addEventListener("blur", () => down.clear());
 
   let last = performance.now(), left = 0;
   requestAnimationFrame(function frame(now) {
     left += Math.min(Math.max(now - last, 0), TICK * MAX_STEPS);
     last = now;
     for (; left >= TICK; left -= TICK) {
-      tick({ held, pressed });
+      tick({ held: new Set(down.values()), pressed });
       pressed.clear();
     }
     draw(quads(left / TICK));
@@ -357,12 +380,41 @@ export function run({ tick, quads, draw, keys }) {
 }
 ```
 
+The page, with one moving box:
+
+```html
+<!-- index.html    serve the folder, for example: python3 -m http.server -->
+<!doctype html>
+<meta name="viewport" content="width=device-width">
+<style>body { margin: 0; background: #000 } canvas { display: block; width: 100%; aspect-ratio: 16 / 9 }</style>
+<canvas></canvas>
+<script type="module">
+  import { createRenderer, run } from "./host.js";
+  const canvas = document.querySelector("canvas"), draw = createRenderer(canvas, 640, 360);
+  new ResizeObserver(() => {                         // real pixels, so it is sharp on any screen
+    canvas.width = Math.round(canvas.clientWidth * devicePixelRatio);
+    canvas.height = Math.round(canvas.clientHeight * devicePixelRatio);
+  }).observe(canvas);
+  let x = 320, before = x;
+  run({
+    keys: { ArrowLeft: "left", KeyA: "left", ArrowRight: "right", KeyD: "right" },
+    tick({ held, pressed }) {
+      const go = (name) => held.has(name) || pressed.has(name);
+      before = x;
+      x = Math.min(Math.max(x + (go("right") - go("left")) * 3, 0), 640);
+    },
+    quads: (t) => [before + (x - before) * t, 320, 16, 1],
+    draw,
+  });
+</script>
+```
+
 A lost graphics context, touch and gamepads are missing. `game-input` covers the last two.
 
 ## What to add, in order
 
 1. Textures and one shader, so a box becomes a sprite or a mesh.
-2. Sound. Start it from things that happened in the tick, never from inside the tick.
+2. Sound. Let the tick write a short list of what happened, such as "hit" and where. The host reads the list and plays the sounds.
 3. Loading: read files at start. Stream only when that is too slow.
 4. Debug drawing and a tweak panel.
 5. Reload of assets, then of code, while the game runs. The state is one block, so it survives a code reload as long as its layout did not change.

@@ -10,22 +10,22 @@ Goal: write the smallest amount of technology that makes this one game possible,
 
 "No engine" does not mean no libraries. It means that you own the loop, the data and the build, and nothing decides them for you.
 
-This is a full option, equal to using an engine. The advice in every other skill still applies.
+This is a full option, and the advice in every other skill still applies. Tell the owner the odds first. [Tyler Glaiel](https://www.gamedeveloper.com/game-platforms/how-to-make-your-own-game-engine-and-why-), who builds custom engines, guesses that 99% of games fit an existing one. The advice there: get experience making games before you try, and expect 3D to be much harder than 2D. Then respect the choice.
 
 ## Is it right for this game?
 
-Good reasons, from people who shipped this way:
+Good reasons. Most are on Glaiel's list too. The examples are ours:
 
 | Reason | Example |
 |---|---|
 | The idea does not fit an engine | Teardown. Everything is a volume of small cubes, and there are [no triangles in the world](https://80.lv/articles/teardown-developer-breaks-down-multiplayer-and-voxel-destruction-tech). Its maker said an engine would have meant [rewriting large parts of it](https://softwareengineeringdaily.com/wp-content/uploads/2024/12/SED1772-Teardown.txt), but was not sure which way was easier in the end |
 | Extreme numbers of one thing | Factorio's [belts](https://www.factorio.com/blog/post/fff-176) |
 | You make one kind of game, again and again | Noel Berry, of Celeste, works in C# on SDL3 with [small tools made for each game](https://www.noelberry.ca/posts/making_games_in_2025/) |
-| Exact control: replays, rollback, tiny downloads, odd hardware | Fighting games, web games, handhelds |
+| Exact control: replays, rollback, tiny downloads, odd hardware | Fighting games, web games, handhelds. Our judgement |
 | Independence for many years | No forced updates, fees or changes of terms |
 | You want to learn, or you enjoy it | A fair reason. Say it out loud and plan for it |
 
-Poor reasons, following [Tyler Glaiel](https://www.gamedeveloper.com/game-platforms/how-to-make-your-own-game-engine-and-why-), who has shipped several games on his own engines: to beat Unreal at everything, to be a "real programmer", or to save time on the first game.
+Poor reasons, also from Glaiel: to beat Unreal at everything, to be a "real programmer", or to save time on the first game.
 
 Use an engine instead when you need realistic humans, large hand-made 3D worlds, many artists working at once, or a fast launch on many consoles. `aaa-production` compares them.
 
@@ -57,15 +57,15 @@ If you cannot fill in the first line, use an engine.
 7. **Allocate at start.** Fixed arrays and per-frame scratch memory. Fewer bugs, no stutter.
 8. **Shape the data for the main job.** See [specialised engines](references/specialised.md).
 9. **No general solutions.** Write it plainly twice. Make it shared the third time (default).
-10. **Never rewrite the engine in the middle of a game.** Keep a list of what annoys you. Fix it between games.
+10. **Never rewrite the engine in the middle of a game.** Keep a list of what annoys you. Fix it between games. This is Glaiel's habit too.
 
 ## Order of work
 
-[The starter](references/starter.md) has tested code for steps 1 to 3, in C and for the browser.
+[The starter](references/starter.md) has tested code for steps 1 to 3 in C, and for steps 1 and 2 in the browser.
 
 1. Window, clear colour, clean exit. Build with one command.
 2. Fixed tick, input, one moving box.
-3. Replay check: run the same input twice and compare one number. Put it in your automatic build.
+3. Replay check: run the same input and compare one number with the last known good one. Put it in your automatic build.
 4. **The scary part**, at full scale, ugly.
 5. The toy: is it pleasant? `finding-the-fun`. Stop here if not.
 6. Sprites or meshes, sound, text.
@@ -97,7 +97,8 @@ Default: keep a third of the schedule for this list.
 - You need an approved account and a development kit from each maker. No library changes that.
 - SDL3 [lists](https://wiki.libsdl.org/SDL3/README-platforms) Switch, Switch 2, PlayStation 4 and 5 as separate versions for approved developers, and has Xbox support in the public code.
 - C, C++, Rust and C# can all get there, but ask what others have shipped before you choose. Many consoles do not allow code made while running. Berry reports that C# built ahead of time now works on the main ones.
-- Keep every system call in the host. Then a port replaces one folder.
+- **Graphics is the hard part of a port.** SDL's public pages name Vulkan on Switch and Direct3D 12 on Xbox for its GPU interface, and [say nothing about PlayStation](https://wiki.libsdl.org/SDL3/CategoryGPU). Ask its maintainers what the private versions cover. If you wrote to one graphics API yourself, expect to write another.
+- Keep every system call and all drawing in the host. Then a port changes the host, not the game.
 
 ## Speed
 
@@ -133,7 +134,7 @@ This suits agents well. Everything is text, builds are fast, and there is no hid
 
 - The one special thing runs at full scale on the weakest machine.
 - A new person, or a new agent, can build and run it with one command.
-- Replays match on every platform you ship.
+- Replays match on the same build. With lockstep, rollback or shared replays, they match on every platform you ship.
 - Every item in "for free" has a decision next to it.
 - The engine contains nothing that the game does not use.
 - You could throw the engine away and still be proud of the game.
