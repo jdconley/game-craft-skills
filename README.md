@@ -1,8 +1,8 @@
 # Game Craft Skills
 
-Game design knowledge written for coding agents. Twenty-three skills that help an agent build games that are fun, easy to get into and good to play again, not just games that run, and then get them to players.
+Game design knowledge written for coding agents. Twenty-four skills that help an agent build games that are fun, easy to get into and good to play again, not just games that run, and then get them to players.
 
-Each skill is a short working guide: what to do, in what order, sensible starting values, how to diagnose a problem, and how to tell when it is done. They work for web, iOS and Godot games, and most of the advice applies anywhere. Small stylised games are the default. High-end production in Unreal or Unity, and real-time online games such as shooters, RTS and MMOs, are there when you ask for them.
+Each skill is a short working guide: what to do, in what order, sensible starting values, how to diagnose a problem, and how to tell when it is done. They work for web, iOS and Godot games, and most of the advice applies anywhere. Small stylised games are the default. High-end production in Unreal or Unity, and real-time online games such as shooters, RTS and MMOs, are there when you ask for them. So is building with no engine at all, for games that need their own.
 
 ## The skills
 
@@ -29,6 +29,7 @@ Each skill is a short working guide: what to do, in what order, sensible startin
 | [multiplayer-and-social](skills/multiplayer-and-social/SKILL.md) | Playing together, families, invites, choosing sync or async |
 | [game-networking](skills/game-networking/SKILL.md) | Netcode for shooters, RTS, MMOs and more: models, code, hosting, cost |
 | [aaa-production](skills/aaa-production/SKILL.md) | The AAA option: quality tier, honest scope, engine, budgets |
+| [custom-engine](skills/custom-engine/SKILL.md) | No engine: build your own small one, with tested starter code |
 | [playtesting](skills/playtesting/SKILL.md) | Watching players, logging, deciding what to fix |
 | [game-publishing](skills/game-publishing/SKILL.md) | Where to sell it, store pages, review, launch dates, prices, publisher deals |
 

@@ -139,6 +139,21 @@ Checked 25 to 27 December 2026.
 - Hosting: [GameLift prices](https://aws.amazon.com/gamelift/servers/pricing/), [Edgegap](https://edgegap.com/pricing), [Gameye](https://gameye.com/blog/game-server-shake-up-2026/) (also our source for Hathora closing, and a competitor), [Agones](https://agones.dev/site/docs/overview/), [SpacetimeDB prices](https://spacetimedb.com/pricing), [Unity's Multiplay notice](https://status.unity.com/info_notices/362941).
 - The code samples are original. They were run under Node with simulated delay, jitter and loss.
 
+## Building without an engine
+
+Checked 28 December 2026. The starter code is original. It was compiled and run as its page says. No game was shipped with it.
+
+- Noel Berry, [Making Video Games in 2025 (without an engine)](https://www.noelberry.ca/posts/making_games_in_2025/), May 2025. Read in full. One developer's way of working, for small and stylised games.
+- Tyler Glaiel, [How to make your own game engine (and why)](https://www.gamedeveloper.com/game-platforms/how-to-make-your-own-game-engine-and-why-), November 2021. Read in full. The reasons for and against, "make a game at the same time", "do not code it until you need it", using a language you know, and not rewriting in the middle of a game come from here.
+- Teardown: [interview with Dennis Gustafsson](https://80.lv/articles/teardown-developer-breaks-down-multiplayer-and-voxel-destruction-tech), March 2026, [podcast transcript](https://softwareengineeringdaily.com/wp-content/uploads/2024/12/SED1772-Teardown.txt), 2024, and [the shadow volume](https://blog.voxagon.se/2018/10/17/from-screen-space-to-voxel-space.html), 2018. Part of each.
+- Tiny Glade: [interview with the developers](https://80.lv/articles/exclusive-tiny-glade-developers-discuss-bevy-proceduralism-publishers-cozy-games/), May 2024. Part. Bevy has changed since.
+- Factorio, Friday Facts [176](https://www.factorio.com/blog/post/fff-176), [215](https://www.factorio.com/blog/post/fff-215) and [415](https://www.factorio.com/blog/post/fff-415). Part of each. The belt numbers were measured by the team during development.
+- Glenn Fiedler, [Fix Your Timestep](https://gafferongames.com/post/fix_your_timestep/). Read in full. Robert Nystrom, Game Programming Patterns, [Data Locality](https://gameprogrammingpatterns.com/data-locality.html). Part.
+- Sebastian Aaltonen, [No Graphics API](https://www.sebastianaaltonen.com/blog/no-graphics-api). Part. An argument by an experienced engine programmer, not a product.
+- SDL3, [platforms](https://wiki.libsdl.org/SDL3/README-platforms) and [GPU interface](https://wiki.libsdl.org/SDL3/CategoryGPU). Part. The wiki describes the development version, so we checked features against the 3.4.22 source. We built version 3.4.22 from source to test the starter.
+- WebGPU: [web.dev on browser support](https://web.dev/blog/webgpu-supported-major-browsers), November 2025, and [MDN](https://developer.mozilla.org/en-US/docs/Web/API/WebGPU_API). Part.
+- The other libraries in [the parts list](../skills/custom-engine/references/parts.md) come from each project's readme. LDtk, Tiled, TrenchBroom, FMOD and Wwise are named by the developers above. We did not read their own pages. vkguide and RenderDoc are pointers.
+
 ## Publishing
 
 Checked 25 to 27 December 2026. Store rules change often, so these go out of date faster than anything else here.

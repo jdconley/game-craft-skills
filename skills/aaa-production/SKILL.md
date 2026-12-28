@@ -42,6 +42,7 @@ Checked December 2026.
 | **Unity 6, [HDRP](https://docs.unity3d.com/6000.3/Documentation/Manual/high-definition-render-pipeline.html)** | High-end PC and console with C#, for a game you ship soon | Unity [plans no new features for HDRP](https://unity.com/topics/render-pipelines-strategy-for-2026), only fixes and Switch 2 support. New work goes to its other pipeline, URP. For a long-running game, test URP first. You assemble more yourself. A paid plan is [required above $200,000](https://unity.com/pricing) in revenue or funding |
 | **Godot 4** | Stylised to mid-range 3D, open source | Has [automatic LOD](https://docs.godotengine.org/en/stable/tutorials/3d/mesh_lod.html) and several [bounce light methods](https://docs.godotengine.org/en/stable/tutorials/3d/global_illumination/introduction_to_global_illumination.html). Test your densest scene first |
 | **Web, three.js or PlayCanvas** | Tier A, instant play | Download size and memory decide the look. Unreal's own browser export is [Experimental](https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-9-release-notes) and uses its mobile renderers, not the full desktop one |
+| **None: write your own** | One special idea that engines do badly: huge simulations, voxels, full destruction, strict determinism | You own everything an engine gives for free. Not the way to match Unreal at realism. `custom-engine` |
 
 **Warning for long Unreal projects.** Epic says Unreal 6 [will not include Blueprints or the Gameplay Framework](https://80.lv/articles/unreal-engine-6-will-not-include-blueprints-gameplay-framework), which means Actors, Pawns and the systems on top. Gameplay moves to the Verse language and a new scene system. Epic expects AI tools to convert projects. Early access is [planned for 2027](https://80.lv/articles/upd-unreal-engine-6-will-combine-uefn-and-ue-into-a-unified-engine), and the full release 12 to 18 months later. So:
 
@@ -143,4 +144,4 @@ A person still has to look at the picture. Show them the shots.
 - Every asset has a known licence.
 - People who did not make it say it looks like a finished game, without being asked to compare.
 
-Related: `game-craft`, `finding-the-fun`, `game-modeling`, `game-animation`, `world-building`, `game-networking`, `game-publishing`.
+Related: `game-craft`, `finding-the-fun`, `game-modeling`, `game-animation`, `world-building`, `game-networking`, `custom-engine`, `game-publishing`.
